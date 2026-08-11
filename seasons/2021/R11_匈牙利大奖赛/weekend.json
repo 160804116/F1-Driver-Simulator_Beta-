@@ -1,0 +1,129 @@
+{
+ "season": 2021,
+ "round": 11,
+ "grand_prix": "匈牙利大奖赛",
+ "circuit": "亨格罗宁",
+ "date": "2021-08-01",
+ "format": "常规周末（夏休前最后一站）",
+ "break_week": {
+  "slots": {
+   "同城互动": "摩纳哥球局+探望维斯塔潘；声望75→76；维斯塔潘↑↑",
+   "马拉内罗一日": "获得【亨格罗林预习】（Q1首圈+5，已消耗）；比诺托↑阿达米↑"
+  },
+  "walker_tools": "谈判与拍摄合并延至夏休纽北（8月中旬）"
+ },
+ "pre_weekend": {
+  "vettel_dinner": "情报【老手的三句话】：排位即正赛/出场圈别客气/周日有阵雨；瓦特尔↑↑",
+  "quali_traffic_drill": "获得【出场圈预案】（出场圈+4，已消耗）",
+  "media_day": {
+   "sandwich_review": "声望76→77；DTS素材+1",
+   "press_answers": ["WDC极限论", "一个整体", "老林子的召唤（《图片报》头条）"],
+   "alonso_40th": "三明治礼物",
+   "red_bull_review": "7月29日傍晚被赛会干事驳回；梅赛德斯声明反击"
+  }
+ },
+ "practice": {
+  "fp1": {"position": 10, "tyre": "C3长距离", "note": "VER P1；第7圈后胎温爬升，降温后衰减转线性；角田T4红旗；库比卡代打"},
+  "fp2": {"position": 11, "note": "梅赛德斯前二；VER转向不足；奥康新底盘P4；库珀C3长距离均速中游最佳之一"},
+  "fp3": {"position": 7, "note": "新PU安装检查圈通过；HAM 1:16.826 P1；米克T11撞车排位DNS；阵风加大"},
+  "friday_night_reliability": {
+   "event": "动力单元数据可疑→预防性更换第3套PU（3/3，最后免罚额度）",
+   "curfew": "宵禁豁免除名1/2，无处罚",
+   "rule": "§七之二部件池与罚退建档（事故件更换除外）"
+  }
+ },
+ "qualifying": {
+  "position": 15,
+  "note": "Q2十四号弯事故无成绩；Q1一圈晋级P5",
+  "dice": {
+   "Q1出场圈": {"sv": 80, "roll": 45, "result": "常规成功（出场圈预案消耗）"},
+   "Q1首个计时圈": {"sv": 81, "roll": 28, "result": "困难成功（亨格罗林预习消耗）"},
+   "Q2_C3赌局": {
+    "sv": 68, "roll": 100, "result": "大失败",
+    "rescue_1plus3": {"救车": "71✅(SV74)", "天赋": "24✅✅(SV60)", "幸运": "35✅(SV50)", "outcome": "三项全成，最轻后果：打转轻触轮胎墙，无结构损伤"}
+   }
+  },
+  "anchors": "HAM杆位1:15.419；梅赛德斯黄胎前排；VER P3；PER P4；LEC P7；拉塞尔Q1爆冷出局",
+  "damage": "前翼端板+底板边缘（事故件维修，不占配额不罚退）；PU#3完好",
+  "rule_note": "排位判定精简：每节至多1次掷骰"
+ },
+ "race": {
+  "laps": 70,
+  "grid": 15,
+  "finish": 5,
+  "official": 4,
+  "official_note": "瓦特尔燃油样本不足DSQ递补P4",
+  "points_earned": 12,
+  "strategy": "湿地半雨胎起步（B计划）→T1方针③→重启编队圈末段换C3→第22圈undercut换C2跑到底→末段95分方案（保胎巡航+额度防守两次+守到底保守版）",
+  "pre_race_checks": {
+   "inspection": {"sv": 72, "roll": 94, "result": "失败，故障值6维持"},
+   "mechanical": {"roll": 26, "result": "无故障"}
+  },
+  "start": {"sv": 72, "roll": 20, "result": "困难成功"},
+  "t1": {
+   "avoidance": {"sv": 84, "roll": 95, "result": "失败"},
+   "rescue": {"救车": "96❌(SV72湿)", "天赋": "15✅✅(SV60)", "幸运": "61❌(SV50)"},
+   "outcome": "1/3成功：无损但失节奏，RUS/RAI反超，重启P9"
+  },
+  "t1_crash_anchor": "BOT→NOR→VER；BOT→PER；STR→LEC→RIC；红旗；退赛5台（BOT/NOR/PER/LEC/STR）",
+  "restart": "编队圈末段除HAM外全员换干胎；HAM单车静止重启，次圈进站掉队尾；库珀换C3",
+  "dice_log": [
+   {"phase": "进攻莱科宁(L3)", "roll": [8, 74], "result": "极难vs常规，超车P7；激进度84干净；轮胎双成功"},
+   {"phase": "跟跑保胎", "sv": 69, "roll": 28, "result": "困难成功，C3状态极佳"},
+   {"phase": "一停undercut(L22)", "time": 2.4, "result": "C2；出站P12；过VER不触发对抗"},
+   {"phase": "C2升温推进", "sv": 69, "roll": 44, "result": "常规成功，undercut收网跳RUS/LAT/TSU"},
+   {"phase": "推进施压", "sv": 69, "roll": 75, "result": "失败，正赛节奏-5；逼出OCO/VET/ALO进站"},
+   {"phase": "保胎巡航", "sv": 69, "roll": 94, "result": "失败，节奏累计-10，左前掉块"},
+   {"phase": "防守HAM#1(T1,L66)", "roll": [16, 8], "result": "极难vs极难，平局防守成功；轮胎库珀61✅/HAM85❌(-5)"},
+   {"phase": "防守HAM#2(T4,L67)", "roll": [92, 99], "result": "HAM失败vs库珀大失败→超车+接触；1+3：救车90❌/天赋42✅/幸运57❌→打转无损-14秒；HAM损伤表3无损；轮胎36/67双✅；掉至P5"},
+   {"phase": "P5保卫战(L70)", "roll": [80, 5], "result": "GAS常规vs库珀极难→防守成功，P5冲线+0.8秒；轮胎双成功"}
+  ],
+  "npc_events": [
+   "L24 RAI放行撞MAZ（MAZ退赛，RAI 10秒罚时）",
+   "L37-39 OCO/VET(3.3秒慢停)/ALO进站",
+   "L44 GAS换C4抢最快圈",
+   "L47 HAM进站换C3",
+   "L52-62 ALO传奇防守HAM约10圈",
+   "GAS最快圈1:18.394"
+  ],
+  "classification_official_top10": [
+   "奥康", "汉密尔顿", "阿隆索", "库珀", "加斯利", "角田裕毅", "拉提菲", "拉塞尔", "维斯塔潘", "莱科宁"
+  ]
+ },
+ "post_race": {
+  "vettel_dsq": "燃油样本不足1升（0.3升），DSQ；阿斯顿·马丁上诉（夏休听证）",
+  "penalties": ["BOT斯帕罚退5位", "STR斯帕罚退5位", "国歌着装训诫×3", "RAI 10秒（已执行）"],
+  "championship_anchor": "HAM 195 反超 VER 187，领先8分进夏休",
+  "mixed_zone": [
+   "T4是我的失误，本有机会带回领奖台；不后悔决定，还有提升空间",
+   "半程总体满意；本场因个人失误告吹，不是一场满意的比赛"
+  ],
+  "media_quote": "他防守像冠军，认错像成年人"
+ },
+ "settlement": {
+  "points_total": 106,
+  "championship_position": 4,
+  "championship_gap": "前：诺里斯113(+7)｜后：博塔斯105(-1)（BOT/PER为现实锚点估值）",
+  "reputation": {"before": 77, "after": 79},
+  "controversy": 33,
+  "luck": 50,
+  "growth": "全部不变：防守86（两极难成功vs一大失败）；干地78第二份样本入库待夏休评估",
+  "skill_values": {"缠斗进攻": "干地76/湿地75", "缠斗防守": "干地79/湿地79", "救车": "干地74/湿地72"},
+  "relationships": "HAM尊重↑↑｜ALO↑｜OCO↑｜阿达米↑｜比诺托→↑｜GAS警惕↑",
+  "pu_ledger": {"ICE": "3/3", "TC": "3/3", "MGU-H": "3/3", "MGU-K": "3/3", "ES": "2/2", "CE": "2/2", "EX": "5/8", "curfew_joker": "1/2"},
+  "constructors": {"法拉利": 188, "迈凯伦": 167, "差距": "+21"}
+ },
+ "rules_updates": [
+  "§七之二 部件池与罚退（可靠性锚点保留映射玩家车辆；事故件更换除外走事故规则）",
+  "排位判定精简：每节至多1次掷骰，正常全场1-2次",
+  "TR全场公开，工程师播报精简",
+  "损伤信息时序：事故后目视/遥测初判，实际损伤以回P房检查为准；不倒推不预言",
+  "叙事风格：转播视角白描，短段落，少主观感受描述"
+ ],
+ "next": {
+  "type": "夏休",
+  "period": "2021-08-02至08-26",
+  "scheduled": ["沃科工具谈判+纽北拍摄（8月中旬）", "FIA强制停工期", "干地驾驶统一评估", "自由槽位（长内容窗口）"],
+  "next_round": {"round": 12, "grand_prix": "比利时大奖赛", "circuit": "斯帕", "date": "2021-08-27至08-29"}
+ }
+}

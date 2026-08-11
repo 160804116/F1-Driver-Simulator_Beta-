@@ -1,0 +1,48 @@
+{
+  "season": 2021,
+  "round": 9,
+  "grand_prix": "奥地利大奖赛",
+  "circuit": "红牛环",
+  "date": "2021-07-04",
+  "turnaround_slots": {
+    "技术会议": "起步映射修正 →【起步程序修正】本站起步+5",
+    "勒克莱尔对数据": "→【队友的数据】本站轮胎一次性+5（未动用，赛后过期）；勒克莱尔关系↑"
+  },
+  "qualifying": {
+    "position": 10,
+    "grid": 9,
+    "note": "维特尔阻挡阿隆索罚退；Q2连续100%成功 vs Q3两周0/4",
+    "dice": {"Q2_C4": {"sv": 75, "roll": 33, "result": "困难成功"}, "Q3_run1": {"sv": 75, "roll": 81, "result": "失败"}, "Q3_run2": {"sv": 75, "roll": 98, "result": "失败"}},
+    "start_tire": "C4中性胎"
+  },
+  "race": {
+    "laps": 71,
+    "finish": 5,
+    "on_track_finish": 6,
+    "note": "佩雷兹两次逼出勒克莱尔各罚5秒，冲线差距3.4秒 → 继承P5",
+    "points_earned": 10,
+    "strategy": "A·C4长stint翻墙，37圈进换C5；定量推+末段全力",
+    "pre_race_checks": {"inspection": {"sv": 72, "roll": 30, "result": "困难成功", "failure_value": "6→1"}, "mechanical": {"roll": 3, "result": "无故障（3>1险过；fv=3即触发，困难成功救场）"}},
+    "dice_log": [
+      {"lap": 1, "check": "起步", "sv": 77, "roll": 45, "result": "常规成功（外线过角田）"},
+      {"lap": 1, "check": "赛道事件", "result": "奥康-吉奥维纳兹接触退赛；诺里斯逼出佩雷兹（罚5秒）→ 你P7"},
+      {"lap": 20, "check": "缠斗：佩雷兹攻72 vs 你防78（保守）", "roll": [69, 73], "result": "平局防守成功一整圈"},
+      {"lap": 20, "check": "轮胎管理 66/72", "roll": [22, 43], "result": "你困难成功"},
+      {"lap": 22, "check": "佩雷兹DRS直道通过", "result": "按保守纲领放行蹭尾流，不构成缠斗"},
+      {"lap": "38-48", "check": "推进胎管一", "sv": 66, "roll": 87, "result": "失败（起粒早，-5叠加）"},
+      {"lap": "56-71", "check": "末段全力推胎管", "sv": 61, "roll": 51, "result": "常规成功，冲线差距3.4秒"}
+    ],
+    "npc_values": {"佩雷兹": {"进攻": 72, "轮胎": 72, "激进度": 65}},
+    "notable": "维斯塔潘满分周末；诺里斯背罚时登台；汉密尔顿车底损伤P4"
+  },
+  "classification_top10": ["维斯塔潘", "博塔斯", "诺里斯", "汉密尔顿", "弗里茨·库珀", "佩雷兹", "勒克莱尔", "加斯利", "里卡多", "阿隆索"],
+  "settlement": {
+    "points_total": 79,
+    "championship_position": 5,
+    "reputation": {"race": "69→70", "post_marketing_wave": "70→71"},
+    "controversy": 32,
+    "growth": {"防守技术": "84→85", "轮胎管理": "66→68", "缠斗防守SV": "干地79/湿地78"},
+    "commercial": "沃科工具提出升级个人合作伙伴（纽北拍摄预算翻倍，谈判待办）；DTS第四季银石周跟拍"
+  },
+  "next": {"round": 10, "grand_prix": "英国大奖赛", "circuit": "银石", "date": "2021-07-16至18", "note": "F1历史首场冲刺赛周末；休赛周槽位待玩家安排"}
+}

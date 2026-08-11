@@ -1,0 +1,38 @@
+{
+  "season": 2021,
+  "round": 8,
+  "grand_prix": "施蒂利亚大奖赛",
+  "circuit": "红牛环",
+  "date": "2021-06-27",
+  "pre_weekend": {"event": "6月24日296 GTB发布", "reputation": "68→69"},
+  "qualifying": {
+    "position": 10,
+    "grid": 9,
+    "note": "博塔斯P2→P5、角田P8→P11罚退",
+    "dice": {"Q2_C3": {"sv": 75, "roll": 18, "result": "困难成功"}, "Q2_C4": {"sv": 75, "roll": 11, "result": "极难成功"}, "Q3_run1": {"sv": 78, "roll": 96, "result": "失败"}, "Q3_run2": {"sv": 78, "roll": 93, "result": "失败"}},
+    "start_tire": "C4软胎"
+  },
+  "race": {
+    "laps": 71,
+    "finish": 10,
+    "points_earned": 1,
+    "strategy": "A·软胎抢开场（第5圈损翼后转为C2硬胎65圈单停自救）",
+    "pre_race_checks": {"inspection": {"sv": 72, "roll": 55, "result": "常规成功", "failure_value": "6→3"}, "mechanical": {"roll": 36, "result": "无故障"}},
+    "dice_log": [
+      {"lap": 1, "check": "起步", "sv": 72, "roll": 80, "result": "失败（斯特罗尔过）"},
+      {"lap": 1, "check": "赛道事件", "result": "3号弯勒克莱尔-加斯利接触，你升至P7"},
+      {"lap": 5, "check": "缠斗：你攻75 vs 阿隆索防74", "roll": [86, 9], "result": "失败vs极难成功，接触"},
+      {"lap": 5, "check": "轮胎管理 66/74", "roll": [82, 81], "result": "双失败"},
+      {"lap": 5, "check": "损伤表", "roll": 9, "result": "鼻翼端板受损，必进+15秒"},
+      {"lap": "7-30", "check": "长stint胎管阶段一", "sv": 66, "roll": 31, "result": "困难成功"},
+      {"lap": 39, "check": "缠斗：阿隆索攻72 vs 你防78（保守）", "roll": [54, 60], "result": "平局防守成功"},
+      {"lap": 39, "check": "轮胎管理 66/74", "roll": [92, 91], "result": "双失败（硬胎过悬崖）"},
+      {"lap": "61-71", "check": "长stint终审", "sv": 61, "roll": 67, "result": "失败，末段每圈-2秒，被角田、阿隆索过"}
+    ],
+    "npc_values": {"阿隆索": {"进攻": 72, "防守": 74, "轮胎": 74}},
+    "notable": "维斯塔潘主场领先35秒加冕；勒克莱尔队尾恢复至P6"
+  },
+  "classification_top10": ["维斯塔潘", "汉密尔顿", "博塔斯", "佩雷兹", "诺里斯", "勒克莱尔", "斯特罗尔", "阿隆索", "角田裕毅", "弗里茨·库珀"],
+  "settlement": {"points_total": 69, "championship_position": 5, "reputation": 69, "controversy": 32},
+  "next": {"round": 9, "grand_prix": "奥地利大奖赛", "circuit": "红牛环", "date": "2021-07-02至04", "note": "同赛道第二周，配方更软C3-C5"}
+}

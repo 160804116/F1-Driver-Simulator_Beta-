@@ -1,0 +1,50 @@
+{
+  "season": 2021,
+  "round": 7,
+  "grand_prix": "法国大奖赛",
+  "circuit": "保罗·里卡德",
+  "date": "2021-06-20",
+  "break_week": {
+    "team_work": ["马拉内罗复盘+备战会", "Canal+法语专访"],
+    "slots": {"模拟器": 2, "体能": 1, "技术会议": 1},
+    "buffs": ["模拟器功课·保罗·里卡德（排位+5）", "热天储备", "前轮预警"],
+    "interaction": "瓦特尔晚餐（艾克斯-普罗旺斯）→【瓦特尔的老司机笔记】一次性轮胎加成（全场未用，赛后过期）"
+  },
+  "media_day": {"euro_answer": "心与主队同在（短视频传播）", "ocon_answer": "不发表评论（争议度不变）"},
+  "qualifying": {
+    "position": 5,
+    "dice": {"Q2_medium": {"sv": 75, "roll": 1, "result": "极难成功"}, "Q3_run1": {"sv": 80, "roll": 9, "result": "极难成功"}, "Q3_run2": {"sv": 80, "roll": 20, "result": "困难成功"}},
+    "start_tire": "中性胎（Q2最快圈）",
+    "quote": "资源有限的时候，德国人的手艺活就值钱了。"
+  },
+  "race": {
+    "laps": 53,
+    "finish": 5,
+    "points_earned": 10,
+    "strategy": "黄白一停保守；与勒克莱尔（红胎激进）拆策略；首停前位置不代表实际位置，接受车队协调",
+    "pre_race_checks": {"inspection": {"sv": 72, "roll": 39, "result": "常规成功", "failure_value": "6→3"}, "mechanical": {"roll": 46, "result": "无故障"}},
+    "dice_log": [
+      {"lap": 1, "check": "起步", "sv": 72, "roll": 78, "result": "失败，被勒克莱尔超过（不抵抗）"},
+      {"lap": 8, "check": "缠斗：加斯利攻74 vs 防78", "roll": [24, 49], "result": "超车成功（自定义战术直道放行贴尾流）"},
+      {"lap": 8, "check": "轮胎管理 66/70", "roll": [28, 73], "result": "你困难成功；加斯利失败（前轮磨损）"},
+      {"lap": 14, "check": "DRS无损耗收回位置", "result": "残胎无防守能力，不构成缠斗"},
+      {"lap": "19-22", "check": "推圈轮胎管理", "sv": 66, "roll": 47, "result": "常规成功"},
+      {"lap": 23, "check": "进站", "result": "2.4秒换硬胎，出站领先诺里斯11秒"},
+      {"lap": 44, "check": "缠斗：诺里斯攻74 vs 防78", "roll": [79, 83], "result": "双失败平局，防守成功"},
+      {"lap": 44, "check": "轮胎管理 66/72", "roll": [52, 52], "result": "双常规成功"},
+      {"lap": 46, "check": "缠斗：诺里斯攻74 vs 防78", "roll": [56, 4], "result": "极难成功，教科书级防守"},
+      {"lap": 46, "check": "轮胎管理(-5) 61/67", "roll": [13, 71], "result": "你困难成功；诺里斯失败（威胁终结）"}
+    ],
+    "npc_values": {"加斯利": {"进攻": 74, "轮胎": 70}, "诺里斯": {"进攻": 74, "防守": 73, "反打防守": 68, "轮胎": 72, "激进度": 66}},
+    "notable": "维斯塔潘二停豪赌第52圈过汉密尔顿夺冠；勒克莱尔硬胎stint失败二停P11"
+  },
+  "classification_top10": ["维斯塔潘", "汉密尔顿", "佩雷兹", "博塔斯", "弗里茨·库珀", "诺里斯", "里卡多", "阿隆索", "加斯利", "瓦特尔"],
+  "settlement": {
+    "points_total": 68,
+    "championship_position": 5,
+    "reputation": {"before": 67, "after": 68},
+    "controversy": 32,
+    "team_standings_note": "迈凯伦单场14分反超法拉利4分，车队榜第三易主"
+  },
+  "next": {"event": "6月24日296 GTB发布（声望68→69）", "round": 8, "grand_prix": "施蒂利亚大奖赛", "circuit": "红牛环", "date": "2021-06-25至27"}
+}

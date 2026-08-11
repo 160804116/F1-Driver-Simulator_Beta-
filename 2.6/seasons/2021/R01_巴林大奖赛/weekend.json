@@ -1,0 +1,60 @@
+{
+  "season": 2021,
+  "round": 1,
+  "grand_prix": "巴林大奖赛",
+  "circuit": "萨基尔国际赛道",
+  "dates": {"fp": "2021-03-26", "qualifying": "2021-03-27", "race": "2021-03-28"},
+  "conditions": {
+    "weather": "晴",
+    "air_temp_start_c": 26,
+    "air_temp_end_c": 23,
+    "track_temp_start_c": 34,
+    "track_temp_end_c": 28,
+    "notes": "傍晚侧风有沙尘；赛道随日落变快"
+  },
+  "tyre_allocation": {"hard": "C1", "medium": "C2", "soft": "C3"},
+  "setup_choice": "低阻尾翼（牺牲弯道稳定换直道尾速）；勒克莱尔维持高下压力",
+  "qualifying": {
+    "q1": {"tyre": "C2", "time": "1:30.2", "position": 6},
+    "q2": {"first_run": {"tyre": "C2", "time": "1:29.6"}, "final_run": {"tyre": "C3", "time": "1:29.1"}, "position": 6},
+    "q3": {"run1": "1:29.7（为勒克莱尔拉尾流后无尾流产出）", "run2": "1:29.4（勒克莱尔回拖）", "position": 8},
+    "team_order": "玩家服从车队安排，第一节先为勒克莱尔提供尾流",
+    "start_tyre": "C3软（Q2最快圈为红胎）",
+    "pole": {"driver": "维斯塔潘", "time": "1:28.997"}
+  },
+  "race": {
+    "strategy": "方案A：软胎抢开局，lap11-13一停；窗口不佳则磨红胎拖延",
+    "stints": [
+      {"stint": 1, "tyre": "C3", "laps": "1-11", "notes": "lap9强吃诺里斯升至P6"},
+      {"stint": 2, "tyre": "C1", "laps": "12-39", "notes": "undercut吃掉里卡多"},
+      {"stint": 3, "tyre": "C2", "laps": "40-57", "notes": "追击里卡多，lap55交叉线超车成功"}
+    ],
+    "overtake_of_the_race": "lap55 T4交叉线+鼻翼压迫里卡多后轮逼出空间（赛会注意，无处罚）",
+    "finish_position": 7,
+    "points": 6,
+    "fastest_events": [
+      "lap1 马泽平T3撞车黄旗",
+      "lap6 加斯利与里卡多擦碰前翼受损",
+      "lap33 阿隆索后刹车故障退赛",
+      "lap44 瓦特尔与奥康碰撞（赛后瓦特尔全责，罚10秒扣2分）",
+      "lap53 维斯塔潘T4四轮出白线超越汉密尔顿，交还位置，P2完赛"
+    ]
+  },
+  "results_top10": [
+    ["1", "汉密尔顿", "梅赛德斯"], ["2", "维斯塔潘", "红牛"], ["3", "博塔斯", "梅赛德斯"],
+    ["4", "诺里斯", "迈凯伦"], ["5", "佩雷兹", "红牛"], ["6", "勒克莱尔", "法拉利"],
+    ["7", "库珀(玩家)", "法拉利"], ["8", "里卡多", "迈凯伦"], ["9", "角田裕毅", "小红牛"], ["10", "斯托尔", "阿斯顿马丁"]
+  ],
+  "post_race_changes": {
+    "attributes": {"正赛节奏": 75, "超车技术": 77},
+    "reputation": 58,
+    "relationships": {"比诺托": "↑", "勒克莱尔": "↑", "阿达米": "↑", "里卡多": "→", "维斯塔潘": "↑"}
+  },
+  "standings_after_round": {
+    "drivers": {"玩家": {"points": 6, "position": 7}},
+    "constructors_note": "法拉利14分，与迈凯伦缠斗"
+  },
+  "pending_decisions": [
+    "休赛期三周6个行动槽分配（①模拟器 ②体能 ③工厂技术会议 ④商业媒体 ⑤私人行程，可重复投入）"
+  ]
+}
