@@ -1,0 +1,115 @@
+{
+ "archive_name": "【存档名，如：F1赛车传奇 · XXX生涯存档】",
+ "structure_version": "1.0",
+ "last_updated": "【YYYY-MM-DD，随每次落盘更新】",
+ "character": {
+  "name": "【角色全名】",
+  "nickname": "【昵称】",
+  "alias": "【围场外号，可空】",
+  "car_number": 0,
+  "profile_file": "character/车手档案.md"
+ },
+ "conventions": {
+  "说明": "本索引维护时间线与本地记忆文档的对应关系，用于恢复游戏数据",
+  "赛季目录": "seasons/{year}/",
+  "分站目录": "seasons/{year}/R{两位数轮次}_{大奖赛名}/",
+  "每站固定文件": [
+   "周末记录.md（叙事+结算）",
+   "weekend.json（结构化数据）"
+  ],
+  "赛季总结": "seasons/{year}/赛季总结_{year}.md（赛季结束后生成，本字段为预留）",
+  "档案维护": "character/车手档案.md 始终保存最新状态，每次分站结算后更新",
+  "恢复方式": "读取本索引 → 定位 current_state 与 timeline 最后一站 → 读取对应 weekend.json 与车手档案.md",
+  "补录标记": "存档暂停期间进行的分站可赛后补录，仅含已确认信息与结果；在该条目 note 中标注“补录骨架”"
+ },
+ "timeline": [
+  {
+   "season": 0,
+   "round": 1,
+   "grand_prix": "【大奖赛名】",
+   "circuit": "【赛道名】",
+   "date": "【YYYY-MM-DD，正赛日】",
+   "dir": "seasons/{year}/R01_{大奖赛名}/",
+   "files": {
+    "record": "seasons/{year}/R01_{大奖赛名}/周末记录.md",
+    "data": "seasons/{year}/R01_{大奖赛名}/weekend.json"
+   },
+   "result": {"qualifying": 0, "race": 0, "points": 0},
+   "status": "completed",
+   "note": "【本站要点一句话：关键攻防/规则试行/补录标记等，可选】"
+  }
+ ],
+ "current_state": {
+  "as_of": "【YYYY-MM-DD】",
+  "season": 0,
+  "rounds_completed": 0,
+  "drivers_championship": {
+   "points": 0,
+   "position": 0,
+   "ahead": {"【前车手】": 0, "差距": 0},
+   "behind": {"【后车手】": 0, "差距": 0, "备注": "【口径备注，可选】"},
+   "top3": {"【P1】": 0, "【P2】": 0, "【P3】": 0}
+  },
+  "points_progression": [],
+  "season_stats": {
+   "points_finishes": "【积分完赛次数/总场次】",
+   "podiums": 0,
+   "best_result": "【最佳正赛名次（分站）】",
+   "best_qualifying": "【最佳排位（分站）】"
+  },
+  "team": "【车队名】",
+  "team_standings_note": "【车队榜形势一句话，可选】",
+  "reputation": 0,
+  "controversy": 0,
+  "luck": 50,
+  "temporary_buffs": [],
+  "pu_ledger": {
+   "ICE": "0/3", "TC": "0/3", "MGU-H": "0/3", "MGU-K": "0/3",
+   "ES": "0/2", "CE": "0/2", "EX": "0/8", "curfew_joker": "0/2",
+   "warning": "【接近免罚上限时在此写警告，否则留空】"
+  },
+  "attributes_latest": {
+   "核心": {
+    "力量": 0, "耐力": 0, "反应": 0, "协调": 0,
+    "抗压": 0, "专注": 0, "风险判断": 0, "情绪控制": 0,
+    "学习": 0, "分析": 0, "记忆力": 0, "创造力": 0,
+    "沟通": 0, "领导力": 0, "谈判": 0, "人际洞察": 0
+   },
+   "车手专业": {
+    "干地驾驶": 0, "湿地驾驶": 0, "排位赛能力": 0, "正赛节奏": 0,
+    "超车技术": 0, "防守技术": 0, "起步技术": 0, "轮胎管理": 0,
+    "燃油管理": 0, "赛车调校理解": 0, "赛道适应性": 0, "车辆感知": 0
+   }
+  },
+  "技能值速查": {
+   "缠斗进攻": "干地0 / 湿地0",
+   "缠斗防守": "干地0 / 湿地0",
+   "救车": "干地0 / 湿地0",
+   "赛前检查": 0,
+   "激进度判定（超车成功追加）": 0,
+   "轮胎管理": 0
+  },
+  "growth_log": [
+   "【按时间顺序逐条记录属性/声望/争议度变动，格式：节点：变动内容】"
+  ],
+  "rules_doc_updates": [
+   "【本存档对规则文档的增补记录，逐条列出】"
+  ],
+  "pending": [
+   "【挂起事项：待触发事件、待分配槽位、下一站预告等】"
+  ],
+  "constructors_championship": {
+   "as_of": "【YYYY-MM-DD（Rxx后）】",
+   "【本队】": 0,
+   "【主要竞争对手】": 0,
+   "差距": "【±x】",
+   "progression_【本队】": [],
+   "progression_【对手】": [],
+   "口径备注": "【逐场落盘口径说明，可选】"
+  }
+ },
+ "season_summaries": {
+  "预留说明": "每赛季结束后在此添加条目，格式：{\"season\": 2021, \"file\": \"seasons/2021/赛季总结_2021.md\"}",
+  "entries": []
+ }
+}
