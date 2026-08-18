@@ -1,0 +1,67 @@
+{
+  "season": 2021,
+  "round": 1,
+  "grand_prix": "巴林大奖赛",
+  "circuit": "巴林国际赛道（Sakhir）",
+  "dates": {"fp": "2021-03-26", "qualifying": "2021-03-27", "race": "2021-03-28"},
+  "conditions": {
+    "weather": "晴",
+    "air_temp_start_c": 30,
+    "air_temp_end_c": 26,
+    "track_temp_start_c": 47,
+    "track_temp_end_c": 38,
+    "notes": "高温高降解，傍晚温度下降，阵风预警未实际影响比赛"
+  },
+  "tyre_allocation": {"hard": "C2", "medium": "C3", "soft": "C4"},
+  "setup_choice": "均衡取向，练习赛测试后翼+1下压力，排位赛恢复标准配置。长距离型定位确认。",
+  "qualifying": {
+    "q1": {"tyre": "C3", "time": "安全晋级", "position": 5},
+    "q2": {"first_run": {"tyre": "C4", "time": "1:30.8xx"}, "final_run": {"tyre": "C4", "time": "1:30.6xx"}, "position": 6},
+    "q3": {"run1": "1:29.8xx（试探圈）", "run2": "1:29.689（困难成功）", "position": 5},
+    "team_order": "无",
+    "start_tyre": "C4（Q2最快圈那套，已用2圈）",
+    "pole": {"driver": "维斯塔潘", "time": "1:28.997"}
+  },
+  "race": {
+    "strategy": "一停：软胎起步（13圈）→ C3中性胎（43圈）",
+    "stints": [
+      {"stint": 1, "tyre": "C4（旧）", "laps": "1-13", "notes": "保守起步维持P5，第5圈进入DRS区，第9圈进入攻击范围，第13圈进站执行undercut"},
+      {"stint": 2, "tyre": "C3（新）", "laps": "14-56", "notes": "undercut成功，出站后P5（名义）/已进站车手首位，所有人完成一停后实际P3，稳定巡航至终点"}
+    ],
+    "overtake_of_the_race": "无实质攻防，undercut策略超越勒克莱尔",
+    "finish_position": 3,
+    "points": 15,
+    "fastest_events": [
+      "第13圈：卢卡进站执行undercut，换胎2.8秒",
+      "第15圈：勒克莱尔进站，换胎3.1秒，出站后落后卢卡3秒",
+      "第17圈：维斯塔潘进站换胎3.4秒小失误",
+      "第48圈：维斯塔潘尝试超越汉密尔顿，锁死左前，位置交还"
+    ]
+  },
+  "results_top10": [
+    ["1", "汉密尔顿", "梅赛德斯"],
+    ["2", "维斯塔潘", "红牛"],
+    ["3", "霍恩海姆(玩家)", "法拉利"],
+    ["4", "勒克莱尔", "法拉利"],
+    ["5", "诺里斯", "迈凯伦"],
+    ["6", "佩雷兹", "红牛"],
+    ["7", "里卡多", "迈凯伦"],
+    ["8", "博塔斯", "梅赛德斯"],
+    ["9", "加斯利", "AlphaTauri"],
+    ["10", "斯托尔", "阿斯顿马丁"]
+  ],
+  "post_race_changes": {
+    "attributes": {"正赛节奏": 83, "轮胎管理": 69, "赛车调校理解": 67, "沟通": 63},
+    "reputation": 45,
+    "controversy": 25,
+    "relationships": {"比诺托": "↑", "比赛工程师": "↑", "勒克莱尔": "→复杂", "维斯塔潘": "→稳定"}
+  },
+  "standings_after_round": {
+    "drivers": {"霍恩海姆": {"points": 15, "position": 3}},
+    "constructors_note": "法拉利双车P3+P4，车队积分27分"
+  },
+  "pending_decisions": [
+    "休赛期行动槽分配（4月1-17日，5个自由槽）",
+    "下一站R02伊莫拉（2021年4月18日）"
+  ]
+}

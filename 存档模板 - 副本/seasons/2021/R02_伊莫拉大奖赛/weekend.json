@@ -1,0 +1,54 @@
+{
+  "season": 2021,
+  "round": 2,
+  "grand_prix": "艾米利亚-罗马涅大奖赛",
+  "circuit": "恩佐与迪诺·法拉利赛道（Imola）",
+  "dates": {"fp": "【YYYY-MM-DD】", "qualifying": "【YYYY-MM-DD】", "race": "【YYYY-MM-DD】"},
+  "conditions": {
+    "weather": "【晴/雨/阴晴不定】",
+    "air_temp_start_c": 0,
+    "air_temp_end_c": 0,
+    "track_temp_start_c": 0,
+    "track_temp_end_c": 0,
+    "notes": "【风力、赛道演变等】"
+  },
+  "tyre_allocation": {"hard": "C?", "medium": "C?", "soft": "C?"},
+  "setup_choice": "【玩家调校取向一句话；与队友取向对比】",
+  "qualifying": {
+    "q1": {"tyre": "C?", "time": "0:00.0", "position": 0},
+    "q2": {"first_run": {"tyre": "C?", "time": "0:00.0"}, "final_run": {"tyre": "C?", "time": "0:00.0"}, "position": 0},
+    "q3": {"run1": "0:00.0（备注）", "run2": "0:00.0（备注）", "position": 0},
+    "team_order": "【车队安排与玩家服从/抗命情况，无则留空】",
+    "start_tyre": "【起步胎及规则依据（Q2最快圈那套）】",
+    "pole": {"driver": "【杆位车手】", "time": "0:00.000"}
+  },
+  "race": {
+    "strategy": "【赛前选定策略方案与备选】",
+    "stints": [
+      {"stint": 1, "tyre": "C?", "laps": "1-x", "notes": "【本段关键事件：超车/防守/窗口】"}
+    ],
+    "overtake_of_the_race": "【本场最佳攻防一句话，可空】",
+    "finish_position": 0,
+    "points": 0,
+    "fastest_events": [
+      "【lap x：全场关键事件（事故/黄旗/调查/头条），逐条】"
+    ]
+  },
+  "results_top10": [
+    ["1", "【车手】", "【车队】"],
+    ["x", "【玩家名】(玩家)", "【车队】"]
+  ],
+  "post_race_changes": {
+    "attributes": {"【属性】": 0},
+    "reputation": 0,
+    "controversy": 0,
+    "relationships": {"【NPC】": "↑/→/↓"}
+  },
+  "standings_after_round": {
+    "drivers": {"玩家": {"points": 0, "position": 0}},
+    "constructors_note": "【车队榜形势一句话】"
+  },
+  "pending_decisions": [
+    "【休赛槽位/待决事项，逐条】"
+  ]
+}
