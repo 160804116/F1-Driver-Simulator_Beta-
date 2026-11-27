@@ -19,8 +19,10 @@
   ],
   "赛季总结": "seasons/{year}/赛季总结_{year}.md（赛季结束后生成，本字段为预留）",
   "档案维护": "character/车手档案.md 始终保存最新状态，每次分站结算后更新",
-  "恢复方式": "读取本索引 → 定位 current_state 与 timeline 最后一站 → 读取对应 weekend.json 与车手档案.md",
-  "补录标记": "存档暂停期间进行的分站可赛后补录，仅含已确认信息与结果；在该条目 note 中标注“补录骨架”"
+  "恢复方式": "读取本索引 → 定位 current_state 与 timeline 最后一站 → 读取对应 weekend.json 与车手档案.md（最小恢复集合见《存档与数据管理规范》§三）",
+  "补录标记": "存档暂停期间进行的分站可赛后补录，仅含已确认信息与结果；在该条目 note 中标注“补录骨架”",
+  "天赋提名数据流": "赛后结算天赋觉醒评估的提名先落本站 weekend.json·talent_awakening_nominations，随后同步至车手档案觉醒提名台账（角色层正本）；恢复以台账为准，过期周末记录的提名不作取数来源",
+  "身心状态": "体力/精力/士气每站结算落盘，角色层正本为车手档案「身体与精神状态」行，本索引 current_state.body_mental 为速查镜像"
  },
  "timeline": [
   {
@@ -63,6 +65,7 @@
   "controversy": 0,
   "luck": 50,
   "temporary_buffs": [],
+  "body_mental": {"stamina_pct": 100, "energy_pct": 100, "morale": "【平静/高昂/低落】"},
   "pu_ledger": {
    "ICE": "0/3", "TC": "0/3", "MGU-H": "0/3", "MGU-K": "0/3",
    "ES": "0/2", "CE": "0/2", "EX": "0/8", "curfew_joker": "0/2",
