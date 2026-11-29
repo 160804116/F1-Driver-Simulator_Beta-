@@ -1,0 +1,19 @@
+{
+ "save_id": "s2021_main",
+ "label": "2021 正式档",
+ "season": 2021,
+ "ruleset": "v2.0",
+ "archive_spec": "v3.1",
+ "created": "2021-03-28",
+ "last_round": 11,
+ "phase": "rest_week",
+ "arc_id": "2021_A3",
+ "settled": true,
+ "pending_rounds": [
+  2,
+  3,
+  4,
+  5
+ ],
+ "updated": "2021-08-26"
+}

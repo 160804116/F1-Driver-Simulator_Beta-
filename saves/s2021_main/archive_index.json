@@ -24,79 +24,221 @@
  },
  "timeline": [
   {
-   "season": 2021, "round": 1, "grand_prix": "巴林大奖赛", "circuit": "萨基尔国际赛道", "date": "2021-03-28",
+   "season": 2021,
+   "round": 1,
+   "grand_prix": "巴林大奖赛",
+   "circuit": "萨基尔国际赛道",
+   "date": "2021-03-28",
    "dir": "seasons/2021/R01_巴林大奖赛/",
-   "files": {"record": "seasons/2021/R01_巴林大奖赛/周末记录.md", "data": "seasons/2021/R01_巴林大奖赛/weekend.json"},
-   "result": {"qualifying": 8, "race": 7, "points": 6}, "status": "completed"
+   "files": {
+    "record": "seasons/2021/R01_巴林大奖赛/周末记录.md",
+    "data": "seasons/2021/R01_巴林大奖赛/weekend.json"
+   },
+   "result": {
+    "qualifying": 8,
+    "race": 7,
+    "points": 6
+   },
+   "status": "completed",
+   "arc_id": "2021_A1"
   },
   {
-   "season": 2021, "round": 2, "grand_prix": "艾米利亚-罗马涅大奖赛", "circuit": "伊莫拉", "date": "2021-04-18",
+   "season": 2021,
+   "round": 2,
+   "grand_prix": "艾米利亚-罗马涅大奖赛",
+   "circuit": "伊莫拉",
+   "date": "2021-04-18",
    "dir": "seasons/2021/R02_艾米利亚罗马涅大奖赛/",
-   "files": {"break_prep": "seasons/2021/R02_艾米利亚罗马涅大奖赛/00_休赛期与备战.md", "record": "seasons/2021/R02_艾米利亚罗马涅大奖赛/周末记录.md"},
-   "result": {"qualifying": 8, "race": 5, "points": 10}, "status": "completed", "note": "雨战。补录骨架"
+   "files": {
+    "break_prep": "seasons/2021/R02_艾米利亚罗马涅大奖赛/00_休赛期与备战.md",
+    "record": "seasons/2021/R02_艾米利亚罗马涅大奖赛/周末记录.md"
+   },
+   "result": {
+    "qualifying": 8,
+    "race": 5,
+    "points": 10
+   },
+   "status": "completed",
+   "note": "雨战。补录骨架",
+   "arc_id": "2021_A1"
   },
   {
-   "season": 2021, "round": 3, "grand_prix": "葡萄牙大奖赛", "circuit": "波尔蒂芒", "date": "2021-05-02",
+   "season": 2021,
+   "round": 3,
+   "grand_prix": "葡萄牙大奖赛",
+   "circuit": "波尔蒂芒",
+   "date": "2021-05-02",
    "dir": "seasons/2021/R03_葡萄牙大奖赛/",
-   "files": {"record": "seasons/2021/R03_葡萄牙大奖赛/周末记录.md"},
-   "result": {"qualifying": 6, "race": 6, "points": 8}, "status": "completed",
-   "note": "排位首次赢队友；拖刹突破排位73→74；1号弯过奥康动作过激争议度30→32。补录骨架"
+   "files": {
+    "record": "seasons/2021/R03_葡萄牙大奖赛/周末记录.md"
+   },
+   "result": {
+    "qualifying": 6,
+    "race": 6,
+    "points": 8
+   },
+   "status": "completed",
+   "note": "排位首次赢队友；拖刹突破排位73→74；1号弯过奥康动作过激争议度30→32。补录骨架",
+   "arc_id": "2021_A1"
   },
   {
-   "season": 2021, "round": 4, "grand_prix": "西班牙大奖赛", "circuit": "巴塞罗那-加泰罗尼亚", "date": "2021-05-09",
+   "season": 2021,
+   "round": 4,
+   "grand_prix": "西班牙大奖赛",
+   "circuit": "巴塞罗那-加泰罗尼亚",
+   "date": "2021-05-09",
    "dir": "seasons/2021/R04_西班牙大奖赛/",
-   "files": {"record": "seasons/2021/R04_西班牙大奖赛/周末记录.md"},
-   "result": {"qualifying": 6, "race": 7, "points": 6}, "status": "completed",
-   "note": "新缠斗/机械故障规则试行首站；签下沃科工具合同。补录骨架"
+   "files": {
+    "record": "seasons/2021/R04_西班牙大奖赛/周末记录.md"
+   },
+   "result": {
+    "qualifying": 6,
+    "race": 7,
+    "points": 6
+   },
+   "status": "completed",
+   "note": "新缠斗/机械故障规则试行首站；签下沃科工具合同。补录骨架",
+   "arc_id": "2021_A1"
   },
   {
-   "season": 2021, "round": 5, "grand_prix": "摩纳哥大奖赛", "circuit": "蒙特卡洛", "date": "2021-05-23",
+   "season": 2021,
+   "round": 5,
+   "grand_prix": "摩纳哥大奖赛",
+   "circuit": "蒙特卡洛",
+   "date": "2021-05-23",
    "dir": "seasons/2021/R05_摩纳哥大奖赛/",
-   "files": {"record": "seasons/2021/R05_摩纳哥大奖赛/周末记录.md"},
-   "result": {"qualifying": 4, "race": 2, "points": 18}, "status": "completed",
-   "note": "勒克莱尔杆位DNS；幸运50启用；休赛周模拟器排位74→75；赛后酒吧番外。补录骨架"
+   "files": {
+    "record": "seasons/2021/R05_摩纳哥大奖赛/周末记录.md"
+   },
+   "result": {
+    "qualifying": 4,
+    "race": 2,
+    "points": 18
+   },
+   "status": "completed",
+   "note": "勒克莱尔杆位DNS；幸运50启用；休赛周模拟器排位74→75；赛后酒吧番外。补录骨架",
+   "arc_id": "2021_A1"
   },
   {
-   "season": 2021, "round": 6, "grand_prix": "阿塞拜疆大奖赛", "circuit": "巴库市街赛道", "date": "2021-06-06",
+   "season": 2021,
+   "round": 6,
+   "grand_prix": "阿塞拜疆大奖赛",
+   "circuit": "巴库市街赛道",
+   "date": "2021-06-06",
    "dir": "seasons/2021/R06_阿塞拜疆大奖赛/",
-   "files": {"record": "seasons/2021/R06_阿塞拜疆大奖赛/周末记录.md", "data": "seasons/2021/R06_阿塞拜疆大奖赛/weekend.json"},
-   "result": {"qualifying": 5, "race": 5, "points": 10}, "status": "completed",
-   "note": "维斯塔潘46圈爆胎红旗，2圈静止重启；终圈防住阿隆索"
+   "files": {
+    "record": "seasons/2021/R06_阿塞拜疆大奖赛/周末记录.md",
+    "data": "seasons/2021/R06_阿塞拜疆大奖赛/weekend.json"
+   },
+   "result": {
+    "qualifying": 5,
+    "race": 5,
+    "points": 10
+   },
+   "status": "completed",
+   "note": "维斯塔潘46圈爆胎红旗，2圈静止重启；终圈防住阿隆索",
+   "arc_id": "2021_A2"
   },
   {
-   "season": 2021, "round": 7, "grand_prix": "法国大奖赛", "circuit": "保罗·里卡德", "date": "2021-06-20",
+   "season": 2021,
+   "round": 7,
+   "grand_prix": "法国大奖赛",
+   "circuit": "保罗·里卡德",
+   "date": "2021-06-20",
    "dir": "seasons/2021/R07_法国大奖赛/",
-   "files": {"record": "seasons/2021/R07_法国大奖赛/周末记录.md", "data": "seasons/2021/R07_法国大奖赛/weekend.json"},
-   "result": {"qualifying": 5, "race": 5, "points": 10}, "status": "completed",
-   "note": "两回合防死诺里斯；双车拆策略；车队榜第三被迈凯伦反超4分"
+   "files": {
+    "record": "seasons/2021/R07_法国大奖赛/周末记录.md",
+    "data": "seasons/2021/R07_法国大奖赛/weekend.json"
+   },
+   "result": {
+    "qualifying": 5,
+    "race": 5,
+    "points": 10
+   },
+   "status": "completed",
+   "note": "两回合防死诺里斯；双车拆策略；车队榜第三被迈凯伦反超4分",
+   "arc_id": "2021_A2"
   },
   {
-   "season": 2021, "round": 8, "grand_prix": "施蒂利亚大奖赛", "circuit": "红牛环", "date": "2021-06-27",
+   "season": 2021,
+   "round": 8,
+   "grand_prix": "施蒂利亚大奖赛",
+   "circuit": "红牛环",
+   "date": "2021-06-27",
    "dir": "seasons/2021/R08_施蒂利亚大奖赛/",
-   "files": {"record": "seasons/2021/R08_施蒂利亚大奖赛/周末记录.md"},
-   "result": {"qualifying": 10, "race": 10, "points": 1}, "status": "completed",
-   "note": "第5圈强攻阿隆索损翼（损伤表9），第6圈必进后C2硬胎65圈单停自救拖回P10"
+   "files": {
+    "record": "seasons/2021/R08_施蒂利亚大奖赛/周末记录.md"
+   },
+   "result": {
+    "qualifying": 10,
+    "race": 10,
+    "points": 1
+   },
+   "status": "completed",
+   "note": "第5圈强攻阿隆索损翼（损伤表9），第6圈必进后C2硬胎65圈单停自救拖回P10",
+   "arc_id": "2021_A2"
   },
   {
-   "season": 2021, "round": 9, "grand_prix": "奥地利大奖赛", "circuit": "红牛环", "date": "2021-07-04",
+   "season": 2021,
+   "round": 9,
+   "grand_prix": "奥地利大奖赛",
+   "circuit": "红牛环",
+   "date": "2021-07-04",
    "dir": "seasons/2021/R09_奥地利大奖赛/",
-   "files": {"record": "seasons/2021/R09_奥地利大奖赛/周末记录.md", "data": "seasons/2021/R09_奥地利大奖赛/weekend.json"},
-   "result": {"qualifying": 10, "race": 5, "points": 10}, "status": "completed",
-   "note": "保守防佩雷兹一整圈后放行；C4翻墙37圈进换C5；佩雷兹5+5罚时，冲线继承P5"
+   "files": {
+    "record": "seasons/2021/R09_奥地利大奖赛/周末记录.md",
+    "data": "seasons/2021/R09_奥地利大奖赛/weekend.json"
+   },
+   "result": {
+    "qualifying": 10,
+    "race": 5,
+    "points": 10
+   },
+   "status": "completed",
+   "note": "保守防佩雷兹一整圈后放行；C4翻墙37圈进换C5；佩雷兹5+5罚时，冲线继承P5",
+   "arc_id": "2021_A2"
   },
   {
-   "season": 2021, "round": 10, "grand_prix": "英国大奖赛", "circuit": "银石", "date": "2021-07-18",
+   "season": 2021,
+   "round": 10,
+   "grand_prix": "英国大奖赛",
+   "circuit": "银石",
+   "date": "2021-07-18",
    "dir": "seasons/2021/R10_英国大奖赛/",
-   "files": {"record": "seasons/2021/R10_英国大奖赛/周末记录.md", "data": "seasons/2021/R10_英国大奖赛/weekend.json"},
-   "result": {"qualifying": 5, "sprint": 5, "race": 3, "points": 15}, "status": "completed",
-   "note": "F1首次冲刺周末。Q3新程序进攻圈15=极难成功P5；正赛红旗后P6一路反超至P3，法拉利双领奖台；维斯塔潘/汉密尔顿Copse事故红旗"
+   "files": {
+    "record": "seasons/2021/R10_英国大奖赛/周末记录.md",
+    "data": "seasons/2021/R10_英国大奖赛/weekend.json"
+   },
+   "result": {
+    "qualifying": 5,
+    "sprint": 5,
+    "race": 3,
+    "points": 15
+   },
+   "status": "completed",
+   "note": "F1首次冲刺周末。Q3新程序进攻圈15=极难成功P5；正赛红旗后P6一路反超至P3，法拉利双领奖台；维斯塔潘/汉密尔顿Copse事故红旗",
+   "arc_id": "2021_A3"
   },
   {
-   "season": 2021, "round": 11, "grand_prix": "匈牙利大奖赛", "circuit": "亨格罗宁", "date": "2021-08-01",
+   "season": 2021,
+   "round": 11,
+   "grand_prix": "匈牙利大奖赛",
+   "circuit": "亨格罗宁",
+   "date": "2021-08-01",
    "dir": "seasons/2021/R11_匈牙利大奖赛/",
-   "files": {"record": "seasons/2021/R11_匈牙利大奖赛/周末记录.md", "data": "seasons/2021/R11_匈牙利大奖赛/weekend.json"},
-   "result": {"qualifying": 15, "race": 5, "official": 4, "points": 12}, "status": "completed",
-   "note": "上半赛季收官。Q2十四号弯大失败打转（1+3三项全成最轻后果）P15发车；湿地T1事故红旗；重启换C3后过莱科宁、undercut跳三台、施压逼出前三进站；T1对汉密尔顿双极难防守成功，T4防守大失败打转掉至P5，末圈极难防守加斯利保P5，瓦特尔DSQ递补P4。周五夜预防性更换PU第3套（3/3）。奥康生涯首胜；汉密尔顿195反超维斯塔潘187进夏休"
+   "files": {
+    "record": "seasons/2021/R11_匈牙利大奖赛/周末记录.md",
+    "data": "seasons/2021/R11_匈牙利大奖赛/weekend.json"
+   },
+   "result": {
+    "qualifying": 15,
+    "race": 5,
+    "official": 4,
+    "points": 12
+   },
+   "status": "completed",
+   "note": "上半赛季收官。Q2十四号弯大失败打转（1+3三项全成最轻后果）P15发车；湿地T1事故红旗；重启换C3后过莱科宁、undercut跳三台、施压逼出前三进站；T1对汉密尔顿双极难防守成功，T4防守大失败打转掉至P5，末圈极难防守加斯利保P5，瓦特尔DSQ递补P4。周五夜预防性更换PU第3套（3/3）。奥康生涯首胜；汉密尔顿195反超维斯塔潘187进夏休",
+   "arc_id": "2021_A3"
   }
  ],
  "current_state": {
@@ -106,11 +248,34 @@
   "drivers_championship": {
    "points": 106,
    "position": 4,
-   "ahead": {"诺里斯": 113, "差距": 7},
-   "behind": {"博塔斯": 105, "差距": 1, "备注": "BOT/PER为现实锚点估值，与R10锁定口径自洽"},
-   "top3": {"汉密尔顿": 195, "维斯塔潘": 187, "诺里斯": 113}
+   "ahead": {
+    "诺里斯": 113,
+    "差距": 7
+   },
+   "behind": {
+    "博塔斯": 105,
+    "差距": 1,
+    "备注": "BOT/PER为现实锚点估值，与R10锁定口径自洽"
+   },
+   "top3": {
+    "汉密尔顿": 195,
+    "维斯塔潘": 187,
+    "诺里斯": 113
+   }
   },
-  "points_progression": [6, 16, 24, 30, 48, 58, 68, 69, 79, 94, 106],
+  "points_progression": [
+   6,
+   16,
+   24,
+   30,
+   48,
+   58,
+   68,
+   69,
+   79,
+   94,
+   106
+  ],
   "half_season_stats": {
    "points_finishes": "11/11",
    "podiums": 2,
@@ -124,21 +289,48 @@
   "luck": 50,
   "temporary_buffs": [],
   "pu_ledger": {
-   "ICE": "3/3", "TC": "3/3", "MGU-H": "3/3", "MGU-K": "3/3",
-   "ES": "2/2", "CE": "2/2", "EX": "5/8", "curfew_joker": "1/2",
+   "ICE": "3/3",
+   "TC": "3/3",
+   "MGU-H": "3/3",
+   "MGU-K": "3/3",
+   "ES": "2/2",
+   "CE": "2/2",
+   "EX": "5/8",
+   "curfew_joker": "1/2",
    "warning": "四套核心部件全部到达免罚上限，再启用任何新部件=正赛罚退10位起"
   },
   "attributes_latest": {
    "核心": {
-    "力量": 69, "耐力": 75, "反应": 82, "协调": 78,
-    "抗压": 77, "专注": 73, "风险判断": 65, "情绪控制": 63,
-    "学习": 75, "分析": 67, "记忆力": 70, "创造力": 62,
-    "沟通": 80, "领导力": 60, "谈判": 58, "人际洞察": 68
+    "力量": 69,
+    "耐力": 75,
+    "反应": 82,
+    "协调": 78,
+    "抗压": 77,
+    "专注": 73,
+    "风险判断": 65,
+    "情绪控制": 63,
+    "学习": 75,
+    "分析": 67,
+    "记忆力": 70,
+    "创造力": 62,
+    "沟通": 80,
+    "领导力": 60,
+    "谈判": 58,
+    "人际洞察": 68
    },
    "车手专业": {
-    "干地驾驶": 79, "湿地驾驶": 70, "排位赛能力": 76, "正赛节奏": 76,
-    "超车技术": 79, "防守技术": 86, "起步技术": 72, "轮胎管理": 71,
-    "燃油管理": 64, "赛车调校理解": 66, "赛道适应性": 75, "车辆感知": 77
+    "干地驾驶": 79,
+    "湿地驾驶": 70,
+    "排位赛能力": 76,
+    "正赛节奏": 76,
+    "超车技术": 79,
+    "防守技术": 86,
+    "起步技术": 72,
+    "轮胎管理": 71,
+    "燃油管理": 64,
+    "赛车调校理解": 66,
+    "赛道适应性": 75,
+    "车辆感知": 77
    }
   },
   "技能值速查": {
@@ -204,10 +396,35 @@
    "法拉利": 188,
    "迈凯伦": 167,
    "差距": "法拉利+21",
-   "progression_法拉利": [14, 36, 50, 68, 86, 108, 118, 127, 143, 176, 188],
-   "progression_迈凯伦": [null, null, null, null, null, 108, 122, 132, 149, 167, 167],
+   "progression_法拉利": [
+    14,
+    36,
+    50,
+    68,
+    86,
+    108,
+    118,
+    127,
+    143,
+    176,
+    188
+   ],
+   "progression_迈凯伦": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    108,
+    122,
+    132,
+    149,
+    167,
+    167
+   ],
    "口径备注": "R01-R05迈凯伦逐场未落盘；R02-R04勒克莱尔成绩为现实锚点估值；R10口径经玩家指令锁定"
-  }
+  },
+  "arc_id": "2021_A3"
  },
  "season_summaries": {
   "预留说明": "每赛季结束后在此添加条目，格式：{\"season\": 2021, \"file\": \"seasons/2021/赛季总结_2021.md\"}",

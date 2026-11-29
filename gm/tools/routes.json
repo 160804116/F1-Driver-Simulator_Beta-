@@ -1,0 +1,119 @@
+{
+  "schema": 3,
+  "note": "唯一数据源：phase→工作流（node/meta_routes）与 工作流→步骤→注入源（workflows）。assemble.py 与 router.py 都读本文件，md 文档只做说明、不另存映射。",
+  "workflows": {
+    "WF1": {
+      "name": "赛前发布会",
+      "trigger": "manifest.phase = media_day（或休赛周已进比赛周）",
+      "steps": [
+        {"n": 1, "skill": "J03", "file": "skills/judgment/J03_题材与事件候选扫描.md", "handoff": "题材候选表(含 source/stations)",
+         "sources": ["digest3", "threads_all", "index_arc", "arc_tags", "profile_sections", "weekend_brief"],
+         "rules": ["《存档与数据管理规范》§5.4", "《存档与数据管理规范》§5.6"]},
+        {"n": 2, "skill": "N01", "file": "skills/narrative/N01_赛前发布会生成.md", "handoff": "分档+主问题+追问+围场互动点",
+         "sources": ["arc3", "digest3", "arc_tags", "threads", "profile_sections", "weekend_brief"],
+         "rules": ["《交互规范拓展细则》§8.1", "《交互规范拓展细则》§8.2", "《存档与数据管理规范》§5.4"]},
+        {"n": 3, "skill": "N05", "file": "skills/narrative/N05_采访交互.md", "handoff": "要点+原话",
+         "sources": ["profile_sections", "weekend_brief"],
+         "rules": ["《交互规范拓展细则》§7.1", "《交互规范拓展细则》§四"]},
+        {"n": 4, "skill": "M02", "file": "skills/memory/M02_线索账本更新.md", "handoff": "线索增删行",
+         "sources": ["threads_all"],
+         "rules": ["《存档与数据管理规范》§5.3"]}
+      ]
+    },
+    "WF2": {
+      "name": "比赛周（单节点）",
+      "trigger": "manifest.phase = qualifying | race（锁定期，不中途结算）",
+      "steps": [
+        {"n": 1, "skill": "N03", "file": "skills/narrative/N03_正赛判定与播报.md", "handoff": "判定表+白描+过程流.jsonl（多轮，单节点）",
+         "sources": ["profile_pointer", "weekend_brief"],
+         "rules": ["《赛事流程细则》§二.7.4", "《赛事流程细则》§二.7.4.1", "《游戏流程增补规则》§一.1.3", "《游戏流程增补规则》§一.1.7"]}
+      ]
+    },
+    "WF3": {
+      "name": "赛后结算",
+      "trigger": "manifest.phase = post_race 且 settled=false",
+      "steps": [
+        {"n": 1, "skill": "J03", "file": "skills/judgment/J03_题材与事件候选扫描.md", "handoff": "event_candidates",
+         "sources": ["digest1", "threads_all", "index_arc", "arc_tags", "profile_sections", "weekend"],
+         "rules": ["《存档与数据管理规范》§5.6"]},
+        {"n": 2, "skill": "N02", "file": "skills/narrative/N02_赛后事件叙事.md", "handoff": "已展开事件",
+         "sources": ["weekend_candidates", "threads", "arc1", "arc_tags"],
+         "rules": ["《交互规范拓展细则》§二.2"]},
+        {"n": 3, "skill": "N05", "file": "skills/narrative/N05_采访交互.md", "handoff": "要点+原话+反响",
+         "sources": ["profile_sections", "weekend_brief"],
+         "rules": ["《交互规范拓展细则》§7.1"]},
+        {"n": 4, "skill": "J02", "file": "skills/judgment/J02_数值结算.md", "handoff": "周末记录汇编+七段式建议",
+         "sources": ["profile_pointer", "weekend", "process_flow"],
+         "rules": ["《交互规范拓展细则》§三.2", "《游戏流程增补规则》§〇-7"]},
+        {"n": 5, "skill": "M02", "file": "skills/memory/M02_线索账本更新.md", "handoff": "线索增删行",
+         "sources": ["threads_all"],
+         "rules": ["《存档与数据管理规范》§5.3"]},
+        {"n": 6, "skill": "M03", "file": "skills/memory/M03_档案标签更新.md", "handoff": "标签/层级轨迹",
+         "sources": ["profile_sections"],
+         "rules": ["《存档与数据管理规范》§5.5"]},
+        {"n": 7, "skill": "J04", "file": "skills/judgment/J04_层级跃迁检测.md", "handoff": "跃迁结论",
+         "sources": ["profile_sections", "index_arc"],
+         "rules": ["《存档与数据管理规范》§5.5"]},
+        {"n": 8, "skill": "M06", "file": "skills/memory/M06_站级摘要登记.md", "handoff": "round_digest.jsonl 一行",
+         "sources": ["weekend", "threads_all"],
+         "rules": ["《存档与数据管理规范》§2.2", "《存档与数据管理规范》§5.7"]}
+      ]
+    },
+    "WF4": {
+      "name": "多站总结（arc 归档）",
+      "trigger": "arc 边界 / 赛季结束 / 玩家显式「总结最近几站」",
+      "steps": [
+        {"n": 1, "skill": "M01", "file": "skills/memory/M01_arc摘要生成.md", "handoff": "arc_summary.md 新 Arc 节",
+         "sources": ["digest_arc", "threads_all", "arc3_prev"],
+         "rules": ["《存档与数据管理规范》§5.8", "《存档与数据管理规范》§5.1"]},
+        {"n": 2, "skill": "M02", "file": "skills/memory/M02_线索账本更新.md", "handoff": "结清项归档",
+         "sources": ["threads_all"],
+         "rules": ["《存档与数据管理规范》§5.3"]},
+        {"n": 3, "skill": "J04", "file": "skills/judgment/J04_层级跃迁检测.md", "handoff": "跃迁复核",
+         "sources": ["profile_sections", "index_arc"],
+         "rules": ["《存档与数据管理规范》§5.5"]}
+      ]
+    },
+    "WF5": {
+      "name": "存档恢复",
+      "trigger": "玩家「存档/暂停/恢复/读档」",
+      "steps": [
+        {"n": 1, "skill": "M04", "file": "skills/memory/M04_存档恢复自检.md", "handoff": "自检报告",
+         "sources": ["digest_tail", "threads_all", "arc3"],
+         "rules": ["《存档与数据管理规范》§三", "《存档与数据管理规范》§七"]}
+      ]
+    },
+    "WF6": {
+      "name": "规则修订",
+      "trigger": "玩家元指令「修订规则/改规则/版本」",
+      "steps": [
+        {"n": 1, "skill": "M05", "file": "skills/memory/M05_版本日志维护.md", "handoff": "版本登记",
+         "sources": [],
+         "rules": ["《存档与数据管理规范》§四"]}
+      ]
+    }
+  },
+  "node_routes": [
+    {"phase": "media_day", "workflow": "WF1"},
+    {"phase": "qualifying", "workflow": "WF2"},
+    {"phase": "race", "workflow": "WF2"},
+    {"phase": "post_race", "workflow": "WF3", "unless": "settled"},
+    {"phase": "post_race", "workflow": "WF4", "if": "settled && arc_boundary"},
+    {"phase": "rest_week", "workflow": "", "note": "休赛周槽位流程；已进比赛周则 WF1；arc 边界则 WF4"},
+    {"phase": "closed", "workflow": "WF4"}
+  ],
+  "meta_routes": [
+    {"any": ["存档", "暂停", "恢复", "继续", "读档"], "workflow": "WF5"},
+    {"any": ["修订规则", "改规则", "版本", "元指令"], "workflow": "WF6"}
+  ],
+  "phase_locked_meta": ["存档", "暂停", "恢复", "读档", "修订规则", "改规则", "版本"],
+  "keywords_for_phase": {
+    "发布会": "media_day",
+    "赛前": "media_day",
+    "排位": "qualifying",
+    "发车": "race",
+    "正赛": "race",
+    "总结最近": "summary",
+    "总结": "summary"
+  }
+}
