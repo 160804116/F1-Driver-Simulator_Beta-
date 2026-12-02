@@ -205,7 +205,15 @@ def main():
     year = mf.get("season") or cs.get("season") or 2021
     season_dir = os.path.join(save_root, "seasons", str(year))
     stations = station_dirs(season_dir)
-    last = stations[-1] if stations else ""
+    last_round = mf.get("last_round") or cs.get("rounds_completed")
+    active = stations[-1] if stations else ""
+    # 已结算站：last_round 对应目录；J05 可能在赛前创建下一站目录（含 race_anchors），
+    # 日期/六件套/过程流仍以已结算站为准，活动站单独参与轮次允许性判断。
+    settled = ""
+    if last_round:
+        hits = [d for d in stations if re.match(r"R%02d_" % last_round, d)]
+        settled = hits[-1] if hits else ""
+    last = settled or active
     paths = {
         "manifest.json": os.path.join(save_root, "manifest.json"),
         "archive_index.json": idx_p,
@@ -255,8 +263,11 @@ def main():
     # ---------- 4. 轮次 + 账本 ----------
     rounds = mf.get("last_round") or cs.get("rounds_completed")
     tl_round = tl[-1].get("round") if tl else None
-    max_dir = int(re.match(r"R(\d{2})_", last).group(1)) if last else None
-    r_ok = (rounds == tl_round == max_dir)
+    max_dir = int(re.match(r"R(\d{2})_", active).group(1)) if active else None
+    phase = mf.get("phase") or cs.get("phase") or "unknown"
+    pre_round = (rounds is not None and max_dir == rounds + 1 and phase in (
+        "media_day", "practice", "qualifying", "race"))
+    r_ok = (rounds == tl_round) and (max_dir == rounds or pre_round)
     dg_p = os.path.join(season_dir, "round_digest.jsonl")
     dg_lines = [json.loads(l) for l in (layout.read(dg_p) or "").splitlines() if l.strip()]
     dg_rounds = [x.get("round") for x in dg_lines if not x.get("correction")]
@@ -269,7 +280,8 @@ def main():
     pf_n = len([l for l in (layout.read(pf) or "").splitlines() if l.strip()])
     rep["checks"].append({"check": "轮次与账本", "pass": r_ok and ledger_ok and not dup,
                           "detail": {"rounds": rounds, "timeline": tl_round,
-                                     "目录": max_dir, "目录数": len(stations),
+                                     "目录": max_dir, "活动站": active or "-",
+                                     "已结算站": last or "-", "目录数": len(stations),
                                      "digest 行": len(dg_lines),
                                      "digest 覆盖": "%d/%d" % (len(set(dg_rounds)), len(tl)),
                                      "重复行": dup or "无",

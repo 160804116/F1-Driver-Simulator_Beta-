@@ -1,0 +1,124 @@
+{
+ "season": 2021,
+ "round": 12,
+ "grand_prix": "比利时大奖赛",
+ "circuit": "斯帕-弗朗科尔尚",
+ "date": "2021-08-29",
+ "format": "常规周末（半雨起步，雨后转干）",
+ "status": "finished",
+ "pre_weekend": {
+  "media_day": {
+   "date": "2021-08-26",
+   "notes": [
+    "发布会主问题：换件追问（未正面回应）；纽北 campaign 上线",
+    "三问结算落账；T18 法拉利拍摄结清归档为 C07",
+    "新增 T17「梦里十七个电话」社媒梗"
+   ]
+  },
+  "practice": "FP1–FP3 湿地为主；综合快报：半雨长距离稳定，干地未取样",
+  "strategy_meeting": "周六战略会议：进攻优先"
+ },
+ "qualifying": {
+  "position": 10,
+  "grid": 9,
+  "grid_note": "博塔斯罚退5位生效后升一位",
+  "dice": {
+   "Q1": {"tyre": "黄", "sv": 55, "roll": 55, "result": "常规成功 → P12"},
+   "Q2": {"tyre": "黄", "sv": 17, "roll": 17, "result": "困难成功 → P9；另一圈红 74 常规 → P8"},
+   "Q3": {"tyre": "绿", "roll": [90, 94], "result": "双失败 → P10"}
+  }
+ },
+ "race": {
+  "laps": 44,
+  "grid": 9,
+  "finish": 12,
+  "points_earned": 0,
+  "wet": "小雨起步，L11 转零星，L14 干线路成形，L17 全线转干",
+  "strategy": "半雨起步（绿）→ L14 抢换中性（干胎豪赌）→ L31 换软胎全力冲刺 → L44 冲线",
+  "pre_race_checks": {
+   "inspection": {"sv": 72, "roll": 1, "result": "大成功 → 本场故障值归 0"},
+   "mechanical": "全场无机械故障触发（故障值 0，无需鉴定）"
+  },
+  "start": {"sv": 81, "roll": 70, "result": "常规成功，维持 P9"},
+  "damage": {
+   "part": "侧箱导流板",
+   "cause": "L7 第二次进攻瓦特尔接触（损伤表 1d10=6）",
+   "effect": "下压力损失；本场后续车辆相关判定 +1 惩罚骰",
+   "note": "事故件，赛后修复，不占部件配额"
+  },
+  "duel_log": [
+   {"lap": 5, "target": "瓦特尔", "class": "C", "attack_sv": 75, "attack_roll": 80, "def_sv": 78, "def_roll": 71, "damage_roll": 4, "note": "接触，车体未受损"},
+   {"lap": 7, "target": "瓦特尔", "class": "C", "attack_sv": 75, "attack_roll": 93, "def_sv": 78, "def_roll": 33, "damage_roll": 6, "note": "接触，侧箱导流板受损"},
+   {"lap": 41, "target": "奥康", "class": "C", "attack_sv": 81, "attack_roll": 97, "def_sv": 78, "def_roll": 10, "damage_roll": 1, "note": "配方优势+5；接触，无损伤"},
+   {"lap": 42, "target": "奥康", "class": "A", "attack_sv": 76, "attack_roll": 48, "def_sv": 78, "def_roll": 95, "aggression_roll": 92, "note": "超车成立，激进度未过激，升至 P12"}
+  ],
+  "tyre_checks": {"total": 10, "passed": 3, "failed": 7, "note": "节奏惩罚累计 −20，换胎清零"},
+  "pit_stops": [
+   {"lap": 14, "to": "中性", "stationary": 2.4, "out": 14},
+   {"lap": 31, "to": "软胎", "stationary": 2.3, "out": 15}
+  ],
+  "exemptions": ["L20-22 佩雷斯/里卡多/加斯利进站", "L21 瓦特尔进站（L10 所换实为半雨，车队配方报错）", "L22 斯托尔、阿隆索半雨慢>1.5s/圈，豁免不掷骰"],
+  "notable": "两次干胎窗口判断由车手拍板；侧箱受损后带伤跑完 30 圈"
+ },
+ "classification": {
+  "top10": ["维斯塔潘", "拉塞尔", "汉密尔顿", "勒克莱尔", "诺里斯", "佩雷斯", "里卡多", "莱科宁", "博塔斯", "瓦特尔"],
+  "player": 12,
+  "fastest_lap": "汉密尔顿",
+  "dnf": 0
+ },
+ "standings_after": {
+  "drivers": {"库珀": 106, "诺里斯": 123, "博塔斯": 107, "汉密尔顿": 211, "维斯塔潘": 212},
+  "constructors": {"法拉利": 200, "迈凯伦": 177},
+  "notes": ["博塔斯罚退仍 P9 得 2 分，反超库珀 1 分至 P4", "诺里斯 P5 得 10 分，P3 差距 7→17", "维斯塔潘反超汉密尔顿 1 分"]
+ },
+ "interview": {
+  "venue": "混采区（简化，2 问）",
+  "points": ["承认干胎决定由自己拍板", "点出与工程师沟通仍需改进", "第二问未作答"],
+  "quotes": ["提早换干胎确实是我的决定，与工程师还需要进一步沟通"],
+  "headlines": [
+   "库珀承认斯帕干胎冒险由自己拍板：与工程师还需要进一步沟通",
+   "P12 之后，法拉利车手公开提到沟通二字"
+  ],
+  "social": "输得体面，比赢了找借口强（高赞转评）",
+  "unanswered": "瓦特尔「你今天两次都进得太深」未回应"
+ },
+ "settlement": {
+  "points_delta": 0,
+  "cumulative": 106,
+  "attributes": {"抗压": "77（玩家裁定不改）", "其余": "不变"},
+  "reputation": {"from": 79, "to": 80},
+  "controversy": {"from": 33, "to": 34},
+  "talent_awakening_nominations": [],
+  "media_tags": {
+   "受损": ["磨王／保胎大师"],
+   "减弱": ["领奖台常客（T16）"],
+   "维持": ["T1 的英雄，T4 的凡人"],
+   "新增": []
+  },
+  "relationships": {
+   "瓦特尔": "↑↑ 深厚 → ↑（两次接触＋公开表态）",
+   "阿达米": "↑ 上升 → → 持平（两次沟通失误＋赛后公开提及）",
+   "比诺托": "→↑ 维持，小账加深（0 分 vs 队友 12 分）",
+   "博塔斯": "→ 警惕（加固，107 vs 106）",
+   "奥康": "↑ 维持（干净超越）"
+  },
+  "streak": "连续积分完赛由 11 站中断"
+ },
+ "event_candidates": [
+  {"id": "E01", "event": "连续积分纪录中断", "type": "标签触发", "trigger_basis": "标签:连续 11 站积分完赛", "characters": ["弗里茨"], "priority": "高", "evidence": "斯帕 P12 得 0 分，连续积分停在 11 站"},
+  {"id": "E02", "event": "与瓦特尔两次赛道接触", "type": "线索升级", "trigger_basis": "T12", "characters": ["弗里茨", "瓦特尔"], "priority": "高", "evidence": "两次进攻均蹭到他侧箱，均无车损；判决受益者叙事再添素材", "expanded": true},
+  {"id": "E03", "event": "P3 争夺被拉开到 17 分", "type": "线索升级", "trigger_basis": "T01", "characters": ["弗里茨", "诺里斯"], "priority": "高", "evidence": "诺里斯 P5 得 10 分（113→123），弗里茨 0 分，差 7→17"},
+  {"id": "E04", "event": "被博塔斯反超掉至 P5", "type": "线索升级", "trigger_basis": "T02", "characters": ["弗里茨", "博塔斯"], "priority": "高", "evidence": "博塔斯罚退仍 P9 得 2 分（105→107），反超 1 分", "expanded": true},
+  {"id": "E05", "event": "保胎标签当场失效", "type": "标签触发", "trigger_basis": "标签:磨王／保胎大师", "characters": ["弗里茨"], "priority": "中", "evidence": "胎耗判定 10 次仅 3 次通过，节奏惩罚累至 −20"},
+  {"id": "E06", "event": "比诺托小账再添一笔", "type": "线索升级", "trigger_basis": "T11", "characters": ["弗里茨", "比诺托"], "priority": "中", "evidence": "连续两站未登台，本站 0 分，队友 P4 拿 12 分"},
+  {"id": "E07", "event": "领奖台常客叙事首现裂口", "type": "线索升级", "trigger_basis": "T16", "characters": ["弗里茨"], "priority": "中", "evidence": "赛季首次 0 分完赛，且因策略赌博从 P8 掉到 P15"},
+  {"id": "E08", "event": "冠军线反转 1 分", "type": "线索升级", "trigger_basis": "T04", "characters": ["汉密尔顿", "维斯塔潘"], "priority": "低", "evidence": "维斯塔潘 187→212，汉密尔顿 195→211，VER 反超 1 分"},
+  {"id": "E09", "event": "车队第三位差距扩至 23 分", "type": "线索升级", "trigger_basis": "T03", "characters": ["法拉利", "迈凯伦"], "priority": "低", "evidence": "法拉利 188→200，迈凯伦 167→177"},
+  {"id": "E10", "event": "干净超越奥康", "type": "关系变化", "trigger_basis": "T13", "characters": ["弗里茨", "奥康"], "priority": "低", "evidence": "第 42 圈弯外干净超越，无接触"}
+ ],
+ "rule_corrections": [
+  "L15/L16 湿地驾驶判定曾使用自造修正（收油 +5/+8，SV 75/78），已按 §〇-7 改回 70；掷值不变、结论不变",
+  "L24-30 与 L32-38 阶段胎耗判定曾使用自造修正（提速 −5，SV 66），已按 §〇-7 改回 71；掷值不变、结论不变",
+  "正文与 E05 曾误写胎耗「6 次仅 1 次通过」，实为 10 次 3 通过，以过程流为准"
+ ]
+}

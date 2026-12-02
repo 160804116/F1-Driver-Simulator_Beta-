@@ -9,8 +9,8 @@
 
 ```bash
 python gm/tools/state.py
-# [STATE] save=s2021_main R11 匈牙利 2021-08-01 phase=rest_week settled=true arc=2021_A3 ruleset=v2.0 digest=11/11
-# [NEXT] WF1 赛前发布会 ｜ 第1步 J03 ｜ 共 4 步 J03→N01→N05→M02 ｜ 节点轨: phase=media_day
+# [STATE] save=s2021_main R11 匈牙利 2021-08-01 phase=media_day settled=true arc=2021_A3 ruleset=v2.0 digest=11/11 current=R12
+# [NEXT] WF1 赛前发布会 ｜ 第1步 J05 ｜ 共 7 步 J05→J03→N01→N05→N01→N01→M02 ｜ 节点轨: phase=media_day
 ```
 
 **路由权威值 = `[NEXT]` 行**。`phase→工作流` 与 `工作流→步骤` 只在 `gm/tools/routes.json`（`router.py` / `assemble.py` 共读），本文不存副本。
@@ -28,9 +28,10 @@ python gm/tools/state.py
 | N03 | `narrative/N03_正赛判定与播报.md` | 追加 `过程流.jsonl` | 属性/部件速查 + 实时比赛状态 + 判定规则节 | ≤3000 字 |
 | N04 | `narrative/N04_赛后番外.md` | 只读 | 关系节 + 相关线索 | ≤1500 字 |
 | N05 | `narrative/N05_采访交互.md` | 只读（产出交 M02） | 当前媒体标签 + 本场要点行 | ≤1500 字 |
-| J02 | `judgment/J02_数值结算.md` | 写 `周末记录.md` + `weekend.json` | 全过程流 + 档案现值 | — |
+| J02 | `judgment/J02_数值结算.md` | 写 `周末记录.md` + `weekend.json` | 全过程流 + 档案现值 + `audit_flow.py` 通过 | — |
 | J03 | `judgment/J03_题材与事件候选扫描.md` | 写 `weekend.json·event_candidates` | digest 区间 + 线索全量 + 标签 | — |
 | J04 | `judgment/J04_层级跃迁检测.md` | 只读（产出交 M03） | 层级轨迹 + 当前积分 | — |
+| J05 | `judgment/J05_赛前锚点盘点.md` | 写 `weekend.json·race_anchors` | 现实记录 + 线索全量 + 近 3 站 digest | — |
 | M01 | `memory/M01_arc摘要生成.md` | 写 `arc_summary.md` | digest 区间 + 线索全量 + 上份故事线 | ≤4 行 digest |
 | M02 | `memory/M02_线索账本更新.md` | 写 `active_threads.md` / `threads_archive.md` | 本场要点 + 候选 | — |
 | M03 | `memory/M03_档案标签更新.md` | 写 `车手档案.md` 标签节 | 本场结果 + J04 结论 | — |

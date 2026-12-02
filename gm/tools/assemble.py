@@ -9,7 +9,7 @@ assemble.py — 按 skills/_contract.md 装配注入包
     python assemble.py --wf WF1 --step 2 --print         # 直接打印
 
 装配纪律（见 _contract.md）:
-  R1 规则锚点 / R2 中期 / R3 长期 / R4 短期 / R5 角色
+  R1 规则节选 / R2 中期 / R3 长期 / R4 短期 / R5 角色
   预算 <= 4000 字；黑名单硬排除上一站周末记录全文
 """
 import argparse
@@ -29,7 +29,7 @@ BUDGET = 4000
 
 # ---- 每步装配计划：来源唯一 ---------------------------------------------
 # 步骤序列与注入源全部来自 routes.json（与 router.py 同一份），本文件不再持有副本。
-# sources 可选值见 build() 中各分支；rules 只记录锚点，不内联正本全文。
+# sources 可选值见 build() 中各分支；rules 在装配时解析为章节正文节选（R1 ≤1500 字）。
 ROUTES_PATH = os.path.join(HERE, "routes.json")
 
 
@@ -249,6 +249,222 @@ def essence_of(record_path, limit=200):
     return clip(txt, limit)
 
 
+# ---- R1 规则节选 ---------------------------------------------------------
+# 预算按注入正文计；外层 "## R1 …" 标题另留约 40 字，使整段 ≤1500。
+R1_BUDGET = 1460
+CN_DIGITS = {"零": "0", "〇": "0", "一": "1", "二": "2", "三": "3", "四": "4",
+             "五": "5", "六": "6", "七": "7", "八": "8", "九": "9", "十": "10"}
+ANCHOR_RE = re.compile(r"^《([^》]+)》§(.+)$")
+
+
+def norm_name(name):
+    s = os.path.splitext(os.path.basename(name))[0]
+    s = s.replace("《", "").replace("》", "").strip()
+    s = re.sub(r"\s+v?\d+[._]\d+.*$", "", s)
+    return re.sub(r"\s+", "", s)
+
+
+def rule_files(rules_root):
+    out = []
+    if not rules_root or not os.path.isdir(rules_root):
+        return out
+    for fn in os.listdir(rules_root):
+        if not fn.endswith(".md") or fn in ("README.md", "版本日志.md") or "修订草案" in fn:
+            continue
+        out.append((norm_name(fn), os.path.join(rules_root, fn)))
+    return out
+
+
+def resolve_rule_file(rules_root, name):
+    want = norm_name(name)
+    cands = rule_files(rules_root)
+    exact = [p for n, p in cands if n == want]
+    if exact:
+        return exact[0]
+    hits = [p for n, p in cands if n.startswith(want) or want.startswith(n)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def heading_number(title):
+    t = (title or "").strip()
+    m = re.match(r"^([零〇一二三四五六七八九十]+)([、.．])\s*(.*)$", t)
+    if m:
+        cn = "".join(CN_DIGITS.get(c, c) for c in m.group(1))
+        if m.group(2) in ".．":
+            m2 = re.match(r"^(\d+(?:\.\d+)*)", m.group(3))
+            if m2:
+                return cn + "." + m2.group(1)
+        return cn
+    m = re.match(r"^(\d+(?:\.\d+)*)(\s*)(.*)$", t)
+    if m:
+        tail = m.group(3)
+        if m.group(2) or not tail or tail[0] in "、.．":
+            return m.group(1)
+    return None
+
+
+def parse_headings(md):
+    hs = []
+    for i, line in enumerate(md.splitlines()):
+        m = re.match(r"^(#{1,6})\s+(.*)$", line)
+        if not m:
+            continue
+        title = m.group(2).strip()
+        raw = re.match(r"^([零〇一二三四五六七八九十]+)", title)
+        hs.append({"i": i, "level": len(m.group(1)), "title": title,
+                   "num": heading_number(title),
+                   "raw_cn": raw.group(1) if raw else None})
+    return hs
+
+
+def block_end(lines, hs, pos):
+    end = len(lines)
+    for j in range(pos + 1, len(hs)):
+        if hs[j]["level"] <= hs[pos]["level"]:
+            end = hs[j]["i"]
+            break
+    return end
+
+
+def block_text(lines, hs, pos):
+    text = "\n".join(lines[hs[pos]["i"]:block_end(lines, hs, pos)]).strip()
+    # 文末脚注与分隔线不是本节正文
+    body = text.splitlines()
+    while body:
+        s = body[-1].strip()
+        if not s or s == "---" or (s.startswith("*") and s.endswith("*")):
+            body.pop()
+        else:
+            break
+    return "\n".join(body).strip()
+
+
+def list_item(lines, hs, pos, n):
+    end = block_end(lines, hs, pos)
+    cur, buf = 0, []
+    for i in range(hs[pos]["i"] + 1, end):
+        m = re.match(r"^(\d+)\.\s+(.*)$", lines[i])
+        if m:
+            if cur == n:
+                break
+            cur = int(m.group(1))
+            buf = [lines[i]] if cur == n else []
+        elif cur == n and buf:
+            buf.append(lines[i])
+    return "\n".join(buf).strip() if cur == n and buf else None
+
+
+def extract_section(md, section):
+    sec = (section or "").strip()
+    lines = md.splitlines()
+    hs = parse_headings(md)
+
+    # §〇-2 / §零-7：章节内有序列表项
+    m = re.match(r"^([零〇一二三四五六七八九十]+)-(\d+)$", sec)
+    if m:
+        raw, n = m.group(1), int(m.group(2))
+        for pos, h in enumerate(hs):
+            if h["level"] == 2 and h["raw_cn"] == raw:
+                return list_item(lines, hs, pos, n)
+        return None
+
+    segs = [x for x in re.split(r"[.．]", sec) if x]
+    if not segs:
+        return None
+    norm = []
+    for s in segs:
+        if all(c in CN_DIGITS for c in s):
+            norm.append("".join(CN_DIGITS[c] for c in s))
+        else:
+            norm.append(s)
+
+    chapter = None
+    for pos, h in enumerate(hs):
+        if h["level"] == 2 and h["num"] == norm[0]:
+            chapter = pos
+            break
+
+    if chapter is not None:
+        if len(norm) == 1:
+            return block_text(lines, hs, chapter)
+        rest = ".".join(norm[1:])
+        end = block_end(lines, hs, chapter)
+        # 章节内两种编号惯例：短号（7.4）或章内全号（2.1）
+        for target in (rest, norm[0] + "." + rest):
+            for pos in range(chapter + 1, len(hs)):
+                if hs[pos]["i"] >= end:
+                    break
+                if hs[pos]["num"] == target:
+                    return block_text(lines, hs, pos)
+        return None
+
+    target = ".".join(norm)
+    cands = [pos for pos, h in enumerate(hs) if h["num"] == target]
+    if not cands:
+        return None
+    return block_text(lines, hs, min(cands, key=lambda p: hs[p]["level"]))
+
+
+def clip_r1(text, limit):
+    text = (text or "").strip()
+    if len(text) <= limit:
+        return text
+    mark = "…[R1截断，完整见锚点]"
+    if limit <= len(mark) + 20:
+        return text[:max(0, limit - 1)] + "…"
+    cut = text.rfind("\n", 0, limit - len(mark))
+    if cut < limit * 0.5:
+        cut = limit - len(mark)
+    return text[:cut].rstrip() + mark
+
+
+def render_r1(anchors, rules_root):
+    blocks, unresolved = [], []
+    for a in anchors:
+        m = ANCHOR_RE.match((a or "").strip())
+        if not m:
+            unresolved.append(a)
+            continue
+        path = resolve_rule_file(rules_root, m.group(1))
+        if not path:
+            unresolved.append(a)
+            continue
+        text = extract_section(read(path) or "", m.group(2))
+        if not text:
+            unresolved.append(a)
+            continue
+        blocks.append((a, text))
+
+    # 只去掉完全重复的块；父子锚点各自保留，避免短锚点被长父块吞掉
+    seen, kept = set(), []
+    for a, t in blocks:
+        if t in seen:
+            continue
+        seen.add(t)
+        kept.append((a, t))
+
+    anchor_txt = "\n".join("- " + a for a in anchors)
+    label_len = sum(len("### " + a + "\n") + 2 for a, _ in kept)
+    budget = max(200, R1_BUDGET - len(anchor_txt) - label_len - 20)
+    n = len(kept)
+    excerpt, left = [], budget
+    for i, (a, t) in enumerate(kept):
+        share = max(1, left // (n - i))
+        piece = clip_r1(t, share)
+        excerpt.append("### %s\n%s" % (a, piece))
+        left -= len(piece)
+
+    out = "> 硬约束：只执行与当前决策点相关的条款，不逐条复述；完整正文按锚点回查。\n\n" + "\n\n".join(excerpt)
+    if anchor_txt:
+        if out:
+            out += "\n\n"
+        out += "### 完整锚点（按需读取）\n" + anchor_txt
+    notes = []
+    if unresolved:
+        notes.append("R1 未解析锚点（仅列锚点）: " + "、".join(unresolved))
+    return out, notes
+
+
 # ---- 装配 ---------------------------------------------------------------
 def build(root, wf, step, chars):
     lay = layout.resolve(root)
@@ -285,10 +501,12 @@ def build(root, wf, step, chars):
 
     parts, missing, notes, sizes = [], [], [], {}
 
-    # R1 规则锚点：只记录应加载的章节，不内联全文（由调用方按需读取）
-    r1 = "\n".join("- " + r for r in plan["rules"])
-    parts.append(("R1 规则锚点（按需读取，勿整篇加载）", r1))
+    # R1 规则：按锚点解析章节正文节选；完整锚点附后供按需回查
+    r1, r1_notes = render_r1(plan["rules"], lay["rules_root"])
+    if r1:
+        parts.append(("R1 规则（本步必读节选，完整正本按需读取）", r1))
     sizes["R1"] = len(r1)
+    notes.extend(r1_notes)
 
     # ---- R2b 站级账本 ---------------------------------------------------
     digest_lines = [l for l in (read(digest_path) or "").splitlines() if l.strip()]
@@ -459,9 +677,11 @@ def build(root, wf, step, chars):
     cs = idx.get("current_state") or {}
     head = []
     head.append("[WORKFLOW] %s 步骤 %d ｜ Skill %s" % (wf, step, plan["skill"]))
-    head.append("[STATE] save=%s ｜ %s R%s %s ｜ phase=%s ｜ settled=%s ｜ arc=%s ｜ ruleset=%s" % (
+    cur = st.get("current_round")
+    cur = " ｜ current=R%s" % cur if cur not in (None, st.get("round")) else ""
+    head.append("[STATE] save=%s ｜ %s R%s %s ｜ phase=%s ｜ settled=%s ｜ arc=%s ｜ ruleset=%s%s" % (
         st["save_id"], st["season"], st["round"], st["gp"],
-        st["phase"], st["settled"], st["arc_id"], st["ruleset"]))
+        st["phase"], st["settled"], st["arc_id"], st["ruleset"], cur))
     head.append("[SOURCES] index:%s | arc:%s | threads:%s | weekend:R%s(%s) | digest:%d行" % (
         idx.get("last_updated", "?"),
         first_line_marker(arc, "生成时点"),

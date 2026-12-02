@@ -80,6 +80,15 @@ def state(root):
     settled = mf.get("settled")
     if settled is None:
         settled = cs.get("settled")
+    # 上一站已结算、当前处于新比赛周时，当前站 = last_round + 1。
+    # 例如：last_round=13 / settled=true / phase=qualifying → 当前站 R14。
+    current_round = last_round
+    if last_round and settled and phase in ("media_day", "practice",
+                                            "qualifying", "race"):
+        try:
+            current_round = int(last_round) + 1
+        except (TypeError, ValueError):
+            current_round = last_round
 
     season_dir = os.path.join(lay["save_root"], "seasons", str(year))
     gp, date = "", ""
@@ -104,6 +113,7 @@ def state(root):
         "gm_root": lay["gm_root"],
         "season": year,
         "round": last_round,
+        "current_round": current_round,
         "gp": gp,
         "date": date,
         "phase": phase,
@@ -117,8 +127,10 @@ def state(root):
 
 
 def state_line(st):
+    cur = st.get("current_round")
+    cur = " current=R%s" % cur if cur not in (None, st.get("round")) else ""
     return ("[STATE] layout=%s save=%s R%s %s %s phase=%s settled=%s arc=%s "
-            "ruleset=%s digest=%d/%s" % (
+            "ruleset=%s digest=%d/%s%s" % (
                 st["layout"], st["save_id"], st["round"], st["gp"], st["date"],
                 st["phase"], st["settled"], st["arc_id"], st["ruleset"],
-                st["digest_lines"], st["round"]))
+                st["digest_lines"], st["round"], cur))

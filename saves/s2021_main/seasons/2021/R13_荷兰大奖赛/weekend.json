@@ -1,0 +1,307 @@
+{
+ "season": 2021,
+ "round": 13,
+ "grand_prix": "荷兰大奖赛",
+ "circuit": "赞德沃特",
+ "date": "2021-09-05",
+ "format": "standard",
+ "status": "finished",
+ "pre_weekend": {
+  "note": "斯帕→赞德沃特背靠背（7天），0自由槽；周四媒体日完成，周六排位P7"
+ },
+ "qualifying": {
+  "position": 7,
+  "grid": 7,
+  "dice": {
+   "Q1": {
+    "tyre": "黄",
+    "note": "叙事快报，仅裁定晋级，不掷骰"
+   },
+   "Q2_黄胎首跑": {
+    "sv": 71,
+    "roll": 95,
+    "result": "失败 → 暂列P12"
+   },
+   "Q2_红胎追加": {
+    "sv": 76,
+    "roll": 60,
+    "result": "常规成功 → P8，晋级Q3"
+   },
+   "Q3_保底圈": {
+    "sv": 76,
+    "roll": 46,
+    "result": "常规成功 → 暂列P7"
+   },
+   "Q3_冲刺圈": {
+    "sv": 76,
+    "roll": 68,
+    "result": "常规成功 → P7（未过奥康）"
+   }
+  },
+  "note": "前十起步胎锁定红胎（Q2最快圈）"
+ },
+ "race": {
+  "laps": 72,
+  "grid": 7,
+  "finish": 6,
+  "points_earned": 8,
+  "wet": "干地",
+  "strategy": "软胎起步 → L26 硬胎到底（一停）",
+  "pre_race_checks": {
+   "inspection": {
+    "sv": 72,
+    "roll": 70,
+    "result": "常规成功 → 本场故障值 6→3"
+   }
+  },
+  "start": {
+   "sv": 83,
+   "roll": 60,
+   "result": "常规成功，维持P7"
+  },
+  "duel_log": [
+   {
+    "lap": 3,
+    "target": "奥康",
+    "class": "A",
+    "attack_sv": 76,
+    "attack_roll": 22,
+    "def_sv": 78,
+    "def_roll": 65,
+    "note": "交叉线超车，升至P6"
+   },
+   {
+    "lap": 29,
+    "target": "加斯利",
+    "class": "A",
+    "attack_sv": 76,
+    "attack_roll": 8,
+    "def_sv": 77,
+    "def_roll": 81,
+    "note": "交叉线超车，升至P4"
+   },
+   {
+    "lap": 46,
+    "target": "加斯利",
+    "class": "B",
+    "def_sv": 80,
+    "def_roll": 25,
+    "attack_sv": 77,
+    "attack_roll": 76,
+    "note": "防守成功，加斯利收油"
+   },
+   {
+    "lap": 48,
+    "target": "加斯利",
+    "class": "A",
+    "def_sv": 80,
+    "def_roll": 18,
+    "attack_sv": 77,
+    "attack_roll": 11,
+    "note": "加斯利极难成功超车，库珀降至P5"
+   },
+   {
+    "lap": 62,
+    "target": "奥康",
+    "class": "B",
+    "def_sv": 80,
+    "def_roll": 8,
+    "attack_sv": 76,
+    "attack_roll": 37,
+    "note": "防守成功，维持P6"
+   },
+   {
+    "lap": 69,
+    "target": "奥康",
+    "class": "C",
+    "def_sv": 80,
+    "def_roll": 87,
+    "attack_sv": 76,
+    "attack_roll": 95,
+    "note": "攻方接触，位置维持；奥康损伤10→幸运失败→DNF"
+   }
+  ],
+  "tyre_checks": {
+   "total": 8,
+   "passed": 6,
+   "failed": 2,
+   "note": "有效判定；L33推法改变-5、L46缠斗后警告-5，累计节奏-10"
+  },
+  "pit_stops": [
+   {
+    "lap": 26,
+    "to": "硬",
+    "stationary": 2.4,
+    "out": 6
+   }
+  ],
+  "damage": "无",
+  "notable": "让车后带回P6；最后十圈守奥康，奥康接触后退赛"
+ },
+ "classification": {
+  "top10": [
+   "维斯塔潘",
+   "汉密尔顿",
+   "博塔斯",
+   "加斯利",
+   "勒克莱尔",
+   "库珀",
+   "阿隆索",
+   "佩雷斯",
+   "里卡多",
+   "瓦特尔"
+  ],
+  "player": 6,
+  "fastest_lap": "汉密尔顿",
+  "dnf": [
+   "奥康"
+  ]
+ },
+ "standings_after": {
+  "drivers": {
+   "points": 114,
+   "position": 5,
+   "ahead": {
+    "博塔斯": 122,
+    "差距": 8
+   },
+   "top3": {
+    "维斯塔潘": 237,
+    "汉密尔顿": 229,
+    "诺里斯": 123
+   },
+   "note": "距诺里斯9分（P3）；P6暂无可靠估值"
+  },
+  "constructors": {
+   "法拉利": 218,
+   "迈凯伦": 179,
+   "差距": "法拉利+39"
+  }
+ },
+ "interview": {
+  "让车": "他比我快，我的轮胎到头了，奥康还在后面追进，继续防下去没有好处，就这样。",
+  "守奥康": "事不过三，我总不能连丢三个位置。"
+ },
+ "settlement": {
+  "points_delta": 8,
+  "cumulative": 114,
+  "attributes": {
+   "超车技术": "样本+2，暂不加点",
+   "轮胎管理": "正面样本，暂不加点",
+   "情绪控制": "正面样本（让车）",
+   "其余": "不变"
+  },
+  "reputation": {
+   "from": 80,
+   "to": 80
+  },
+  "controversy": {
+   "from": 34,
+   "to": 34
+  },
+  "talent_awakening_nominations": [],
+  "media_tags": {
+   "新增": [
+    "事不过三"
+   ],
+   "减弱": [
+    "领奖台常客"
+   ],
+   "受损": [
+    "磨王／保胎大师"
+   ],
+   "强化": [
+    "法拉利的第三道防线"
+   ]
+  },
+  "relationships": {
+   "勒克莱尔": "↑（让车）",
+   "阿达米": "↑（指令执行顺畅）",
+   "比诺托": "→↑（服从指令，队友仍在前）",
+   "奥康": "→（接触责任在攻方）"
+  },
+  "constructors": {
+   "法拉利": 218,
+   "迈凯伦": 179,
+   "差距": "+39"
+  },
+  "streak": "连续两站积分（R12中断后R13回正）"
+ },
+ "event_candidates": [
+  {
+   "id": "E01",
+   "event": "P12→P6，积分中断后回正",
+   "type": "站级事实",
+   "trigger_basis": "R13结果",
+   "characters": [
+    "库珀"
+   ],
+   "priority": "中",
+   "evidence": "斯帕0分后本站+8分"
+  },
+  {
+   "id": "E02",
+   "event": "车队让车，服从指令",
+   "type": "线索升级",
+   "trigger_basis": "T11/T19",
+   "characters": [
+    "库珀",
+    "勒克莱尔",
+    "阿达米"
+   ],
+   "priority": "高",
+   "evidence": "L49让勒克莱尔通过，P5→P6"
+  },
+  {
+   "id": "E03",
+   "event": "最后十圈守奥康致其退赛",
+   "type": "线索升级",
+   "trigger_basis": "T13",
+   "characters": [
+    "库珀",
+    "奥康"
+   ],
+   "priority": "中",
+   "evidence": "L69接触，奥康底板损伤退赛"
+  },
+  {
+   "id": "E04",
+   "event": "「事不过三」社媒梗",
+   "type": "标签触发",
+   "trigger_basis": "标签:领奖台常客减弱",
+   "characters": [
+    "库珀"
+   ],
+   "priority": "中",
+   "evidence": "混采区原话被剪成短视频"
+  },
+  {
+   "id": "E05",
+   "event": "与博塔斯/诺里斯差距缩小",
+   "type": "线索升级",
+   "trigger_basis": "T01/T02",
+   "characters": [
+    "库珀",
+    "博塔斯",
+    "诺里斯"
+   ],
+   "priority": "高",
+   "evidence": "114分，距博塔斯8、诺里斯9"
+  },
+  {
+   "id": "E06",
+   "event": "冠军线维斯塔潘拉开8分",
+   "type": "线索升级",
+   "trigger_basis": "T04",
+   "characters": [
+    "维斯塔潘",
+    "汉密尔顿"
+   ],
+   "priority": "中",
+   "evidence": "237 vs 229"
+  }
+ ],
+ "rule_corrections": [
+  "seq38/seq56阶段判定作废（无新触发）；正赛节奏惩罚按-10计（seq35 -5 + seq44 -5）"
+ ]
+}

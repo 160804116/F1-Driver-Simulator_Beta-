@@ -1,6 +1,6 @@
 [WORKFLOW] WF6 步骤 1 ｜ Skill M05
-[STATE] save=s2021_main ｜ 2021 R11 匈牙利大奖赛 ｜ phase=rest_week ｜ settled=True ｜ arc=2021_A3 ｜ ruleset=v2.0
-[SOURCES] index:2021-08-26 | arc:2021-08-26 夏休收官（R11 匈牙利结算 + 夏休归档完成后） | threads:2021-08-26 夏休收官（R11 结算 + 夏休归档后） | weekend:R11(2021-08-01) | digest:7行
+[STATE] save=s2021_main ｜ 2021 R13 荷兰大奖赛 ｜ phase=rest_week ｜ settled=True ｜ arc=2021_A4 ｜ ruleset=v2.0
+[SOURCES] index:2021-09-05 | arc:2021-09-05 R13 赞德沃特赛后结算（Arc 4 进行中，未归档） | threads:2021-09-05 R13 赞德沃特赛后（P6 +8 分；T08 已于媒体日结清；全表回写） | weekend:R13(2021-09-05) | digest:9行
 [装配不全] 无
 [预算] 15 / 4000 字 OK
 

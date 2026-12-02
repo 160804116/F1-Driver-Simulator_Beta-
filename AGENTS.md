@@ -18,6 +18,7 @@
 | 工作流内往下走 | 什么都不跑。按 `[NEXT]` 给的序列走下一步（如 J03→N01→N05→M02） |
 | 工作流走完 / 阶段可能变化 | `python gm/tools/state.py` → 新 `[NEXT]` |
 | 玩家原话带动作词 | `python gm/tools/router.py --input "<原话>"` → 覆盖 `[NEXT]` |
+| WF3 结算前（J02 之前） | `python gm/tools/audit_flow.py --round {xx}` → 退出码 1 中断，交玩家裁定补录/欠档 |
 | 有落盘写入 | `python gm/tools/doctor.py` → 体检 |
 
 装注入包每步一次：`python gm/tools/assemble.py --wf WFx --step N`；执行完只写该 Skill 声明的文件。**同一步内的多轮互动不重装包**，包已在上文。
@@ -45,7 +46,7 @@
 | 文件 | 唯一写入者 |
 |---|---|
 | `<SAVE>/seasons/<Y>/R{xx}_*/过程流.jsonl` | N03（只追加） |
-| `<SAVE>/seasons/<Y>/R{xx}_*/weekend.json` | J02 |
+| `<SAVE>/seasons/<Y>/R{xx}_*/weekend.json` | J02（race/settlement/event_candidates）；J05（仅 `race_anchors`；首次建档时含最小身份字段） |
 | `<SAVE>/seasons/<Y>/R{xx}_*/周末记录.md` | J02 |
 | `<SAVE>/seasons/<Y>/round_digest.jsonl` | M06（只追加） |
 | `<SAVE>/seasons/<Y>/active_threads.md` + `threads_archive.md` | M02 |
@@ -67,6 +68,7 @@
 
 ```bash
 python gm/tools/dice_roll.py --sv 72 --n 1   # 唯一骰源，禁止心算或编数
+python gm/tools/audit_flow.py --round {xx}   # 过程流审计；退出码 1 = 阻断结算
 python gm/tools/check_refs.py                # 改过 Skill 锚点后跑，MISSING 必拦
 ```
 
