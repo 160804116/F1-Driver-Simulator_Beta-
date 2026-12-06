@@ -1,7 +1,5 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
 ## 这是什么
 
 《F1赛车传奇》单人跑团（GM）系统的工作区，不是常规软件项目。Python 工具只负责状态读取、路由、上下文装配与体检；真正的“玩法”由 Markdown 里的 rules / workflows / skills 驱动。模型在单终端里按 `[NEXT]` 逐步执行 Skill，只写该 Skill 声明的文件。
@@ -64,18 +62,7 @@ python gm/tools/check_refs.py               # Skill 锚点校验；1 = MISSING/D
 
 状态只认 `<SAVE>/manifest.json` 的 `phase` / `settled` / `last_round` / `arc_id`；缺失时 `layout.py` 才退回 `archive_index.json` 推断。
 
-| 阶段 | 工作流 | 说明 |
-|---|---|---|
-| `media_day` | WF1 赛前发布会 | 7 个 Skill 步骤（J05 首次盘点） |
-| `qualifying` / `race` | WF2 比赛周 | 单节点、锁定期，不中途结算 |
-| `post_race` + `settled=false` | WF3 赛后结算 | 8 个 Skill 步骤 |
-| `post_race` + `settled=true` / `closed` | WF4 多站总结 | arc 边界或赛季结束 |
-| `rest_week` | 无 | 休赛周槽位流程；玩家信号可指向 WF1/WF2 |
-| 缺 manifest / 无法判定 | WF5 存档恢复 | |
-| 原话含 存档/暂停/恢复/继续/读档 | WF5 | 休赛周/未知阶段；锁定期内仅 `继续` 不穿透 |
-| 原话含 修订规则/改规则/版本/元指令 | WF6 | 休赛周/未知阶段；比赛锁定期内可穿透 |
-
-`router.py` 是权威；这张表只用于快速定位。活跃工作流内**节点轨优先**：`media_day` / `post_race` 时元指令不重路由；比赛锁定期（`qualifying`/`race`）只有 `存档/暂停/恢复/读档/修订规则/改规则/版本` 能穿透。锁定期里“结算”“赛后再说”等是场景语言，不触发 WF3。
+`router.py` 是权威。活跃工作流内**节点轨优先**：`media_day` / `post_race` 时元指令不重路由；比赛锁定期（`qualifying`/`race`）只有 `存档/暂停/恢复/读档/修订规则/改规则/版本` 能穿透。锁定期里“结算”“赛后再说”等是场景语言，不触发 WF3。
 
 ### 3. 工作流文档 vs `routes.json` 步骤数的区别
 
@@ -83,19 +70,7 @@ python gm/tools/check_refs.py               # Skill 锚点校验；1 = MISSING/D
 
 ### 4. 注入包：`assemble.py`
 
-每个 Skill 步骤执行前装一次包，输出到 `gm/.out/WFx_stepN.md`。固定骨架、顺序不可变（`_contract.md` §五）：
-
-```text
-[WORKFLOW] [STATE] [SOURCES] [装配不全] [替代] [预算]
-## R1  规则节选（按 § 锚点截取，≤1500 字）
-## R2  中期（arc_summary 故事线 + 标签）
-## R2b 站级（round_digest 近 N 站，一行/站）
-## R3  长期（active_threads 相关行）
-## R4  短期（weekend.json / event_candidates / 过程流）
-## R5  角色（仅定性标签）
-## 禁止注入（已确认排除）
-## 本步任务
-```
+每个 Skill 步骤执行前装一次包，输出到 `gm/.out/WFx_stepN.md`。固定骨架、顺序不可变，见 `_contract.md` §五。
 
 - 总预算 ≤4000 字；超预算按 R1 > R2 > R2b > R4 > R3 > R5 裁剪。
 - `[装配不全]` 非空时**不要开工**，先补数据或按契约降级并标注。
@@ -165,20 +140,6 @@ WF6/M05 ──> rules/版本日志.md
 13. **WF3 结算前必过 `audit_flow.py`**：第 4a 步在 J02 之前跑；退出码 1（批量掷骰/预掷/seq 跳号）时把阻断交玩家裁定补录或标欠档，不得跳过审计结算。
 14. **Git 约定**（见 `test/.agent-notes.md`）：不要自主执行 `git add` / `git commit`；改动留在工作区，由用户核查后提交。
 15. **赛前锚点与赛中干预走 §一.9**：J05 写 `weekend.json·race_anchors`；N03 按 §一.9.2 分级；罚则位置化（5s=1 位、10s=2 位），不追踪秒数、不加 SV 修正。
-
-## 目录速查
-
-```text
-rules/                     规则正本；README.md 是目录说明
-gm/tools/                  layout/state/router/assemble/dice_roll/doctor/check_refs + routes.json
-gm/skills/                 _contract.md、_index.md；narrative/ judgment/ memory/
-gm/workflows/              WF1–WF6，每个工作流的完整时序
-gm/.out/                   assemble.py 生成的注入包（不要手改）
-saves/ACTIVE               当前存档指针
-saves/<ACTIVE>/            manifest.json、archive_index.json、character/、seasons/<year>/
-templates/save_skeleton/   开新档骨架
-drafts/                    未执行预演稿（禁止注入）
-```
 
 ## 延伸阅读
 
