@@ -32,12 +32,18 @@ def next_hint(root, state_override=None):
     if not wf:
         return {"workflow": "", "text": "[NEXT] 无工作流 ｜ %s" % r["reason"]}
     seq = "→".join(s["skill"] for s in steps)
+    cmd = ("python gm/tools/assemble.py --wf %s --step %d" % (wf, steps[0]["n"])
+           if steps else "")
+    text = ("[NEXT] %s %s ｜ 第1步 %s ｜ 共 %d 步 %s ｜ %s"
+            % (wf, r["workflow_name"], steps[0]["skill"] if steps else "—",
+               len(steps), seq, r["reason"]))
+    if cmd:
+        text += "\n[CMD] " + cmd
     return {"workflow": wf,
             "skill": steps[0]["skill"] if steps else "",
             "steps": len(steps),
-            "text": "[NEXT] %s %s ｜ 第1步 %s ｜ 共 %d 步 %s ｜ %s"
-                    % (wf, r["workflow_name"], steps[0]["skill"] if steps else "—",
-                       len(steps), seq, r["reason"])}
+            "cmd": cmd,
+            "text": text}
 
 
 def main():

@@ -1,8 +1,8 @@
 [WORKFLOW] WF2 步骤 2 ｜ Skill N03
 [STATE] save=s2021_main ｜ 2021 R13 荷兰大奖赛 ｜ phase=qualifying ｜ settled=True ｜ arc=2021_A4 ｜ ruleset=v2.0 ｜ current=R14
-[SOURCES] index:2021-09-05 | arc:2021-09-05 R13 赞德沃特赛后结算（Arc 4 进行中，未归档） | threads:2021-09-05 R13 赞德沃特赛后（P6 +8 分；T08 已于媒体日结清；全表回写）｜R14 蒙扎周四媒体日复核：本场无新增、无关闭 | weekend:R13(2021-09-05) | digest:9行
+[SOURCES] index:2021-09-05 | arc:2021-09-05 R13 赞德沃特赛后结算（Arc 4 进行中，未归档） | threads:2021-09-05 R13 赞德沃特赛后（P6 +8 分；T08 已于媒体日结清；全表回写）｜R14 蒙扎周四媒体日复核：本场无新增、无关闭 | weekend:R14(2021-09-12) | digest:9行
 [装配不全] 无
-[预算] 1672 / 4000 字 OK
+[预算] 1615 / 4000 字 OK
 
 ## R1 规则（本步必读节选，完整正本按需读取）
 > 硬约束：只执行与当前决策点相关的条款，不逐条复述；完整正文按锚点回查。
@@ -74,7 +74,7 @@
 - 《交互规范拓展细则》§9.3
 
 ## R4 短期 · weekend.json（本站事实一行）
-{"season": 2021, "round": 13, "grand_prix": "荷兰大奖赛", "circuit": "赞德沃特", "date": "2021-09-05", "result": {"grid": 7, "finish": 6, "points_earned": 8}}
+{"season": 2021, "round": 14, "grand_prix": "意大利大奖赛", "circuit": "蒙扎", "date": "2021-09-12"}
 
 ## R5 角色 · 数值直读指针（不入包）
 （数值不入包。需要属性/技能/部件/关系值时，运行时直读 <SAVE>/character/车手档案.md 对应节，读完即弃，不写入上下文缓存）

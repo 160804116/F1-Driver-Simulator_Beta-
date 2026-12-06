@@ -3,11 +3,11 @@
  "label": "2021 正式档",
  "season": 2021,
  "ruleset": "v2.0",
- "archive_spec": "v3.1",
+ "archive_spec": "v3.2",
  "created": "2021-03-28",
- "last_round": 13,
- "phase": "qualifying",
- "arc_id": "2021_A4",
+ "last_round": 14,
+ "phase": "rest_week",
+ "arc_id": "2021_A5",
  "settled": true,
  "pending_rounds": [
   2,
@@ -15,5 +15,5 @@
   4,
   5
  ],
- "updated": "2021-09-05"
+ "updated": "2021-09-12"
 }

@@ -21,9 +21,11 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 def level(roll, sv):
-    """§一.1.1：大失败绝对优先；除法四舍五入取整。"""
+    """§一.1.1：骰值 1-3 大成功、99-100 大失败，绝对优先；其余按 SV 阈值，除法四舍五入取整。"""
     if roll >= 99:
         return "大失败"
+    if roll <= 3:
+        return "大成功"
     if roll <= int(sv / 5 + 0.5):
         return "极难成功"
     if roll <= int(sv / 2 + 0.5):

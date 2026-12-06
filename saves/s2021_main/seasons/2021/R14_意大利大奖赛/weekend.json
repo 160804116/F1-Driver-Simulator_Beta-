@@ -1,0 +1,247 @@
+{
+ "season": 2021,
+ "round": 14,
+ "grand_prix": "意大利大奖赛",
+ "circuit": "蒙扎",
+ "date": "2021-09-12",
+ "archive_spec": "v3.2",
+ "format": "sprint",
+ "status": "finished",
+ "pre_weekend": {
+  "event": "R14 意大利大奖赛·蒙扎（2021-09-10–12，冲刺周末，背靠背0自由槽）",
+  "special": "法拉利主场；第4套ICE启用（正赛罚退10位）；勒克莱尔前排发车；博塔斯冲刺P1后更换全套PU队尾发车"
+ },
+ "qualifying": {
+  "position": 4,
+  "dice": {"q3_banker": {"sv": 76, "roll": 1, "result": "大成功"}, "q3_attack": {"sv": 76, "roll": 56, "result": "常规成功，未提升"}},
+  "grid_sprint": 4,
+  "notable": "Q3保底圈1:21.0暂列P4；冲刺圈未提升；勒克莱尔P2；塞恩斯Q2末撞墙（周五名单误列已更正，不涉及判定）"
+ },
+ "sprint": {
+  "laps": 17, "grid": 4, "finish": 3, "points_earned": 1,
+  "start": {"sv": 78, "roll": 9, "result": "极难成功，发车后P3"},
+  "duel_log": [
+   {"lap": 1, "opponent": "维斯塔潘", "type": "attack", "class": "B", "sv": 91, "dv": 84, "roll": 49, "opp_roll": 47, "result": "双方常规成功，平局归防，无接触，维持P3"},
+   {"lap": 4, "opponent": "里卡多", "type": "defense", "class": "C", "sv": 85, "dv": 81, "roll": 26, "opp_roll": 87, "result": "困难成功（攻方87失败）→C类攻方接触，守住P3；里卡多损伤表5=无损，双方无损伤无罚则"},
+   {"lap": 16, "opponent": "维斯塔潘", "type": "attack", "class": "B", "sv": 86, "dv": 84, "roll": 73, "opp_roll": 10, "result": "攻方常规成功，防方10极难成功→防守成功，无接触，维持P3"}
+  ],
+  "tyre_checks": [
+   {"lap": 1, "sv": 71, "roll": 46, "result": "常规成功"},
+   {"lap": 4, "sv": 71, "roll": 89, "result": "首次失败·警告-5（SV不降）"},
+   {"lap": 12, "sv": 71, "roll": 40, "result": "常规成功（推进：正赛节奏71/16困难成功，每圈追近0.3-0.4秒）"},
+   {"lap": 16, "sv": 71, "roll": 84, "result": "完整惩罚（第2次），节奏累计-10，SV 71→66（冲刺口径）"}
+  ],
+  "notable": "末段连续进攻维斯塔潘未果；L17双车并行冲刺冲线（并排过线，罕见争夺画面，全场焦点镜头，玩家裁定记录）；维斯塔潘轮胎掷出100大失败仍守P2；赛后「澳洲见，很爽」成社媒梗",
+  "race_grid_note": "冲刺P3→正赛基准P3，ICE罚退10位→P12；博塔斯队尾发车"
+ },
+ "race": {
+  "laps": 53, "grid": 12, "finish": 8, "points_earned": 4,
+  "strategy": "反向策略硬胎起步→L27安全车下换中性（一停，静止2.8秒）",
+  "pre_race_checks": [{"kind": "inspection", "sv": 72, "roll": 61, "result": "常规成功，故障值6→3"}],
+  "start": {"sv": 73, "roll": 87, "result": "失败（配方修正-5），T1守住P12"},
+  "duel_log": [
+   {"lap": 1, "opponent": "拉塞尔", "type": "defense", "class": "B", "sv": 85, "dv": 73, "roll": 44, "opp_roll": null, "result": "常规成功（双方同档，平局归防），T1守住P12，无接触"},
+   {"lap": 33, "opponent": "奥康", "type": "attack", "class": "A", "sv": 81, "dv": 68, "roll": 40, "opp_roll": 75, "result": "困难成功（防方75失败）→干净超越升P8"},
+   {"lap": 34, "opponent": "博塔斯", "type": "yield", "result": "按指令放行，回P9"},
+   {"lap": 37, "opponent": "瓦特尔", "type": "attack", "class": "C", "sv": 81, "dv": 71, "roll": 95, "opp_roll": 52, "result": "二号弯进攻失败（防方52常规成功）→C类攻方接触，损伤表2=无损，维持P9，无罚则"},
+   {"lap": 39, "opponent": "瓦特尔", "type": "attack", "class": "A", "sv": 81, "dv": 71, "roll": 44, "opp_roll": 94, "result": "常规成功（防方94失败）→DRS一号弯外线干净超越升P8；门禁60>20不进激进度链"}
+  ],
+  "tyre_checks": [
+   {"lap": 1, "sv": 71, "roll": 64, "result": "常规成功（硬胎）"},
+   {"lap": 33, "sv": 71, "roll": 19, "result": "困难成功"},
+   {"lap": 37, "sv": 71, "roll": 80, "result": "首次失败·警告-5（SV不下调）"},
+   {"lap": 39, "sv": 71, "roll": 48, "result": "常规成功"},
+   {"lap": 43, "sv": 71, "roll": 7, "result": "推进一档极难成功，节奏+3"},
+   {"lap": 47, "sv": 71, "roll": 82, "result": "推进二档失败·完整惩罚（第2次），节奏-5，SV 71→66；按指令放弃推进"}
+  ],
+  "pit_stops": [{"lap": 27, "compound": "中", "stationary_s": 2.8}],
+  "damage": "无（L37与瓦特尔首次接触，损伤表2=无损）",
+  "notable": "L1乔维纳齐打转（无中立化，事故躲避84/69成功）；L26维斯塔潘/汉密尔顿相撞双退（SC约4圈，L31重启P9）；L34放行博塔斯；L37二号弯与瓦特尔接触（无损无罚）、L39一号弯外线超越；佩雷斯5秒罚时终榜-1位；末段衰减后主动收官P8"
+ },
+ "classification": {"top10": ["里卡多", "诺里斯", "博塔斯", "勒克莱尔", "佩雷斯", "斯托尔", "阿隆索", "库珀", "拉塞尔", "瓦特尔"], "player": 8, "fastest_lap": "里卡多", "dnf": ["维斯塔潘", "汉密尔顿"], "penalties": ["佩雷斯5秒罚时（L39驶离赛道获利超勒克莱尔未交还位置，位置化终榜-1位→P5，勒克莱尔递补P4）"]},
+ "standings_after": {
+  "drivers": {"points": 119, "position": 5, "ahead": {"诺里斯": 141, "博塔斯": 140, "差距": 22}, "top3": {"维斯塔潘": 239, "汉密尔顿": 229, "诺里斯": 141}},
+  "constructors": {"法拉利": 235, "迈凯伦": 222, "差距": "+13"}
+ },
+ "interview": {
+  "quotes": [
+   "给今天的表现打分？——不打分，团队拿到积分最重要",
+   "冲刺赛后的「澳洲见，很爽」——就是字面意思，拉塞尔懂的",
+   "和瓦特尔的缠斗——二号弯那次是我的问题，赛后已经说开了",
+   "主场感受——Tifosi的欢呼一整周都在，新部件让我们能往前追"
+  ],
+  "highlights": ["拒绝打分", "乌龟壳（马里奥赛车）", "澳洲见，很爽", "公开肯定新部件与团队"]
+ },
+ "settlement": {
+  "points_delta": 5, "cumulative": 119, "sprint_points": 1, "race_points": 4,
+  "attributes": "无加点；超车样本+2；风险判断65登记干净样本（L34放行+L47收官）待评审；轮胎管理负样本登记",
+  "reputation": {"from": 80, "to": 81, "basis": "主场周末冲刺P3+正赛P12→P8；外线超越瓦特尔；双梗出圈"},
+  "controversy": {"from": 34, "to": 34, "basis": "L37接触无罚则；L4接触责任在里卡多；全周无赛会处罚"},
+  "relationships": {"瓦特尔": "↑回升", "阿达米": "↑", "勒克莱尔": "→↑", "比诺托": "→↑", "博塔斯": "→警惕", "诺里斯": "↑↑"},
+  "constructors": {"法拉利": 235, "迈凯伦": 222, "delta": 17},
+  "pu": {"ICE": "4/3", "note": "第4套ICE周五启用，正赛罚退10位已执行；再启用新核心部件=再罚退"},
+  "streak": "连续两站积分（R13/R14）",
+  "media_tags": {"新增": ["澳洲见，很爽", "乌龟壳"], "减弱": ["领奖台常客（连续四站未登台）"], "受损": ["磨王／保胎大师（两场合计4次胎判失败，收官听劝部分挽回）"], "维持": ["法拉利的第三道防线"]}
+ },
+ "event_candidates": [
+  {"id": "E01", "title": "主场周末：冲刺P3+正赛P12→P8", "type": "站级事实", "processed": true},
+  {"id": "E02", "title": "与维斯塔潘双车并行冲线（冲刺赛L17，罕见争夺画面）", "type": "高光记录", "processed": true},
+  {"id": "E03", "title": "第三名之争：诺里斯141、博塔斯140，差距22", "type": "线索", "thread": "T01", "processed": true},
+  {"id": "E04", "title": "法拉利车队第三优势缩至13（235 vs 222）", "type": "线索", "thread": "T03", "processed": true},
+  {"id": "E05", "title": "与瓦特尔赛道一碰一超+赛后餐厅私讯", "type": "关系", "processed": true},
+  {"id": "E06", "title": "「澳洲见，很爽」与「乌龟壳」双梗出圈", "type": "标签", "thread": "T20", "processed": true},
+  {"id": "E07", "title": "第4套ICE启用并执行罚退", "type": "部件", "thread": "T06", "processed": true}
+ ],
+ "talent_awakening_nominations": [],
+ "rule_corrections": [
+  "过程流于结算期经玩家裁定重构为61行版本（含backfill决策行与原话），audit_flow通过；派生文件（weekend.json/周末记录.md/digest）已按61行版本对齐",
+  "佩雷斯5秒罚时按A9锚点位置化：终榜勒克莱尔P4、佩雷斯P5；车队账随之修正为法拉利235 vs 迈凯伦222",
+  "周五排位名单曾误列塞恩斯，已按本档阵容更正（未涉及判定结果）"
+ ],
+ "race_anchors": [
+  {
+   "id": "R14-A1",
+   "phase": "qualifying",
+   "type": "weather",
+   "visibility": "public",
+   "time": "周五排位赛全程",
+   "lap": null,
+   "duration_laps": null,
+   "summary": "晴好干燥，全干地；气温约27°C，赛道温度高",
+   "drivers": [],
+   "penalty": null,
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响",
+   "source": "现实记录",
+   "recorded_at": "正赛前复核"
+  },
+  {
+   "id": "R14-A2",
+   "phase": "race",
+   "type": "penalty",
+   "visibility": "public",
+   "time": "赛前公告",
+   "lap": null,
+   "duration_laps": null,
+   "summary": "博塔斯启用第4套ICE（动力单元配额超额），周日队尾起步",
+   "drivers": ["博塔斯"],
+   "penalty": "网格罚退：队尾起步",
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响",
+   "source": "现实记录",
+   "recorded_at": "正赛实时"
+  },
+  {
+   "id": "R14-A3",
+   "phase": "sprint",
+   "type": "weather",
+   "visibility": "public",
+   "time": "周六冲刺赛全程",
+   "lap": null,
+   "duration_laps": null,
+   "summary": "晴好干燥，全干地",
+   "drivers": [],
+   "penalty": null,
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响",
+   "source": "现实记录",
+   "recorded_at": "正赛前复核"
+  },
+  {
+   "id": "R14-A4",
+   "phase": "sprint",
+   "type": "incident",
+   "visibility": "hidden",
+   "time": "L1",
+   "lap": 1,
+   "duration_laps": null,
+   "summary": "加斯利首圈前翼受损，额外进站换翼，跌至队尾完赛；无中立化",
+   "drivers": ["加斯利"],
+   "penalty": null,
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响",
+   "source": "现实记录",
+   "recorded_at": "正赛前复核"
+  },
+  {
+   "id": "R14-A5",
+   "phase": "race",
+   "type": "weather",
+   "visibility": "public",
+   "time": "周日正赛全程",
+   "lap": null,
+   "duration_laps": null,
+   "summary": "晴好干燥，全干地；无降雨概率",
+   "drivers": [],
+   "penalty": null,
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响",
+   "source": "现实记录",
+   "recorded_at": "正赛实时"
+  },
+  {
+   "id": "R14-A6",
+   "phase": "race",
+   "type": "incident",
+   "visibility": "hidden",
+   "time": null,
+   "lap": 1,
+   "duration_laps": null,
+   "summary": "乔维纳齐首圈在1/2号弯区域打转，跌至队尾继续比赛；无中立化",
+   "drivers": ["乔维纳齐"],
+   "penalty": null,
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响",
+   "source": "现实记录",
+   "recorded_at": "正赛实时"
+  },
+  {
+   "id": "R14-A7",
+   "phase": "race",
+   "type": "incident",
+   "visibility": "hidden",
+   "time": null,
+   "lap": 26,
+   "duration_laps": null,
+   "summary": "维斯塔潘与汉密尔顿在1/2号弯（Rettifilo）相撞，两车搁浅双双退赛",
+   "drivers": ["维斯塔潘", "汉密尔顿"],
+   "penalty": null,
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响；实际时点受游戏内进程微调",
+   "source": "现实记录",
+   "recorded_at": "正赛实时"
+  },
+  {
+   "id": "R14-A8",
+   "phase": "race",
+   "type": "sc",
+   "visibility": "hidden",
+   "time": null,
+   "lap": 26,
+   "duration_laps": 4,
+   "summary": "安全车出动清理两台事故车，约4圈后重启（延续为估算）",
+   "drivers": ["维斯塔潘", "汉密尔顿"],
+   "penalty": null,
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响；延续圈可随游戏内清理进度微调",
+   "source": "现实记录",
+   "recorded_at": "正赛实时"
+  },
+  {
+   "id": "R14-A9",
+   "phase": "race",
+   "type": "penalty",
+   "visibility": "hidden",
+   "time": "赛中调查",
+   "lap": null,
+   "duration_laps": null,
+   "summary": "佩雷斯驶离赛道获利超车被调查，5秒罚时（位置化：终榜-1位）",
+   "drivers": ["佩雷斯"],
+   "penalty": "5s→位置化终榜-1位",
+   "status": "appeared",
+   "butterfly": "未受前序偏离影响；是否触发取决于游戏内进程",
+   "source": "现实记录",
+   "recorded_at": "正赛实时"
+  }
+ ]
+}
