@@ -75,6 +75,8 @@ python backfill_digest.py --root "$F1_ROOT"   # digest / manifest 回填
 
 **活动站例外**：J05 可能在赛前创建下一站目录（只写 `race_anchors` 与最小身份字段）。doctor 的轮次检查允许 `活动站 = last_round + 1`（phase=media_day/practice/qualifying/race）；日期、六件套与过程流仍取已结算站，不拿赛前占位文件与历史时间线硬比。
 
+**空档例外**：新档 `last_round=0` 且尚无站目录时，没有“最近站”，六件套里的 `weekend.json` 缺失与空 timeline 的轮次比较不阻断；`assemble.py` 对 0 行 `round_digest.jsonl` 也不标 `[装配不全]`。开档步骤见 `templates/save_skeleton/README.md`。
+
 ---
 
 ## check_refs 的五种状态

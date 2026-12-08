@@ -523,10 +523,15 @@ def build(root, wf, step, chars):
 
     if want:
         if not digest_lines:
-            missing.append("round_digest.jsonl")
-            parts.append(("R2b 站级 · round_digest",
-                          "缺失 → 按《存档规范》§5.7 回填（M06 回填模式），"
-                          "回填前本步降级为只用故事线/线索"))
+            if not st.get("round"):
+                # 新档开局：尚无结算站，digest 为空是正常状态，不按缺失阻断
+                parts.append(("R2b 站级 · round_digest",
+                              "开局无历史摘要（0 行）；本步只用故事线/线索，不做跨站对比"))
+            else:
+                missing.append("round_digest.jsonl")
+                parts.append(("R2b 站级 · round_digest",
+                              "缺失 → 按《存档规范》§5.7 回填（M06 回填模式），"
+                              "回填前本步降级为只用故事线/线索"))
             sizes["R2b"] = 0
         else:
             arc_id = st.get("arc_id")
@@ -682,12 +687,13 @@ def build(root, wf, step, chars):
     head.append("[STATE] save=%s ｜ %s R%s %s ｜ phase=%s ｜ settled=%s ｜ arc=%s ｜ ruleset=%s%s" % (
         st["save_id"], st["season"], st["round"], st["gp"],
         st["phase"], st["settled"], st["arc_id"], st["ruleset"], cur))
-    head.append("[SOURCES] index:%s | arc:%s | threads:%s | weekend:R%s(%s) | digest:%d行" % (
+    wk_round = (wk or {}).get("round")
+    head.append("[SOURCES] index:%s | arc:%s | threads:%s | weekend:%s(%s) | digest:%d行" % (
         idx.get("last_updated", "?"),
         first_line_marker(arc, "生成时点"),
         first_line_marker(thr, "更新时点"),
-        (wk or {}).get("round", "?"),
-        (wk or {}).get("date", "?"),
+        ("R%s" % wk_round) if wk_round is not None else "—",
+        (wk or {}).get("date") or "开局",
         len(digest_lines)))
     head.append("[装配不全] " + ("、".join(missing) if missing else "无"))
     if notes:

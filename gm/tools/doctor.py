@@ -214,6 +214,9 @@ def main():
         hits = [d for d in stations if re.match(r"R%02d_" % last_round, d)]
         settled = hits[-1] if hits else ""
     last = settled or active
+    # 空档：尚无任何站目录、也尚未结算任何一站。此时没有“最近站”，
+    # 六件套里的 weekend.json 不存在是正常的，不按缺失阻断。
+    no_history = not stations and not last_round
     paths = {
         "manifest.json": os.path.join(save_root, "manifest.json"),
         "archive_index.json": idx_p,
@@ -223,6 +226,8 @@ def main():
         "最近站 weekend.json": os.path.join(season_dir, last, "weekend.json") if last else "",
     }
     exists = {k: bool(v) and os.path.exists(v) for k, v in paths.items()}
+    if no_history:
+        exists["最近站 weekend.json"] = True
     if lay["legacy"] and not exists["manifest.json"]:
         exists["manifest.json"] = True  # 旧档无 manifest，降级
         rep["warnings"].append("旧档缺 manifest.json（phase/arc_id 只能从 index 推断）")
@@ -267,7 +272,8 @@ def main():
     phase = mf.get("phase") or cs.get("phase") or "unknown"
     pre_round = (rounds is not None and max_dir == rounds + 1 and phase in (
         "media_day", "practice", "qualifying", "race"))
-    r_ok = (rounds == tl_round) and (max_dir == rounds or pre_round)
+    fresh = (rounds == 0 and not tl and max_dir is None)
+    r_ok = fresh or ((rounds == tl_round) and (max_dir == rounds or pre_round))
     dg_p = os.path.join(season_dir, "round_digest.jsonl")
     dg_lines = [json.loads(l) for l in (layout.read(dg_p) or "").splitlines() if l.strip()]
     dg_rounds = [x.get("round") for x in dg_lines if not x.get("correction")]
@@ -304,7 +310,7 @@ def main():
         "manifest.archive_spec": mf.get("archive_spec"),
         "phase(manifest|index)": mf.get("phase") or cs.get("phase"),
         "arc_id(manifest|index)": mf.get("arc_id") or cs.get("arc_id"),
-        "timeline[*].arc_id": all(bool(t.get("arc_id")) for t in tl) if tl else None,
+        "timeline[*].arc_id": all(bool(t.get("arc_id")) for t in tl),
     }
     f_ok = all(bool(v) for v in f.values())
     rep["checks"].append({"check": "字段完整性", "pass": f_ok, "detail": f})

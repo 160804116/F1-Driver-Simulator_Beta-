@@ -19,7 +19,7 @@
 | `rules/` | 全部规则正本（含 `历史文件/`，运行期不加载） | 只读；唯一例外是 M05 写 `版本日志.md`（仅 WF6） |
 | `gm/` | `skills/`、`workflows/`、`tools/`、`.out/` | 只读；`.out/` 是 `assemble.py` 生成的注入包，不手改 |
 | `saves/` | `ACTIVE` 指针 + `<ACTIVE>/` 存档数据（当前为 `s2021_main/`） | 按下方“唯一写入者”表 |
-| `templates/save_skeleton/` | 空存档骨架，开新档用 | 只读 |
+| `templates/save_skeleton/` | 空存档骨架，附开新档步骤（见其 `README.md`） | 只读 |
 | `drafts/` | 未执行预演稿 | 只读，**禁止注入** |
 
 `rules/` 里也不能放数据，`saves/` 里也不能放规则副本；`doctor.py` 会按这条判阻断。
@@ -148,3 +148,4 @@ WF6/M05 ──> rules/版本日志.md
 - `gm/skills/_contract.md` — 三分区解析、六件套、R0–R5 白名单、禁止注入、冲突裁决
 - `gm/skills/_index.md` — Skill 索引、写权限、上下文预算
 - `rules/README.md` — 规则文件的入局优先级（P0/P1/P2/P3）
+- `templates/save_skeleton/README.md` — 开新档完整步骤（复制骨架 → manifest → 建档 → ACTIVE → 自检）

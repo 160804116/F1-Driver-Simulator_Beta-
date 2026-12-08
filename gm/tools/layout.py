@@ -72,8 +72,12 @@ def state(root):
     tl = idx.get("timeline") or []
 
     year = mf.get("season") or cs.get("season") or 2021
-    last_round = mf.get("last_round") or cs.get("rounds_completed") or (
-        tl[-1].get("round") if tl else None)
+    # last_round=0 是合法值（新档尚未结算任何一站），不能用 or 链吞掉
+    last_round = mf.get("last_round")
+    if last_round is None:
+        last_round = cs.get("rounds_completed")
+    if last_round is None and tl:
+        last_round = tl[-1].get("round")
     phase = mf.get("phase") or cs.get("phase") or "unknown"
     arc = mf.get("arc_id") or cs.get("arc_id") or (
         tl[-1].get("arc_id") if tl else None)
@@ -83,8 +87,8 @@ def state(root):
     # 上一站已结算、当前处于新比赛周时，当前站 = last_round + 1。
     # 例如：last_round=13 / settled=true / phase=qualifying → 当前站 R14。
     current_round = last_round
-    if last_round and settled and phase in ("media_day", "practice",
-                                            "qualifying", "race"):
+    if last_round is not None and last_round != "" and settled and phase in (
+            "media_day", "practice", "qualifying", "race"):
         try:
             current_round = int(last_round) + 1
         except (TypeError, ValueError):
