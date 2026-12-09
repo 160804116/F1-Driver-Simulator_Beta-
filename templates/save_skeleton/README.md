@@ -1,7 +1,7 @@
 # 空存档骨架 · 开新档指引
 
 > 本目录只含**存档数据**骨架，不含任何规则文件。规则正本在 `rules/`，工具在 `gm/`，开新档时**不要**把它们复制进存档（《存档与数据管理规范》§1.1、§1.4）。
-> 骨架对应 `archive_spec = v3.2`、`ruleset = v2.0`。规则升级不改存档，只更新 `manifest.ruleset`。
+> 骨架对应 `archive_spec = v3.4`、`ruleset = v2.0`。规则升级不改存档，只更新 `manifest.ruleset`。
 
 ## 一、一分钟版
 
@@ -30,7 +30,7 @@ python gm/tools/state.py
 python gm/tools/doctor.py
 ```
 
-**分站目录不用预建**：J05 首次赛前盘点会自动创建 `seasons/<year>/R{xx}_<大奖赛名>/`，并写入含 `season/round/grand_prix/circuit/date/race_anchors` 的最小 `weekend.json`。
+**分站目录不用预建**：J06 休赛周节点会在上一站落盘后创建 `seasons/<year>/R{xx}_<大奖赛名>/`，并写入含 `season/round/grand_prix/circuit/date` 的最小 `weekend.json`；J05 首次赛前盘点只在缺失时补建（兼容旧档），并追加 `race_anchors`。
 
 ## 二、骨架包含什么
 
@@ -45,6 +45,7 @@ saves/<save_id>/
     ├── active_threads.md            ← 活跃线索（M02 写；开局可空表）
     ├── threads_archive.md           ← 已结清线索（M02 写；开局可空表）
     ├── round_digest.jsonl           ← 站级摘要账本（M06 只追加；开局为空文件）
+    ├── npc_sv.json                  ← NPC 速查表（J02 写；开局空表）
     └── _示例分站/                    ← 仅格式样本，可删
         ├── 周末记录.md
         └── weekend.json
@@ -69,7 +70,7 @@ cp -r templates/save_skeleton saves/<save_id>
 mv "saves/<save_id>/seasons/{year}" "saves/<save_id>/seasons/2024"
 ```
 
-跨赛季继续游戏时，再新建 `seasons/<新年份>/` 和四个赛季级文件。**不需要**按赛历预建所有分站目录。
+跨赛季继续游戏时，再新建 `seasons/<新年份>/` 和五个赛季级文件（含 `npc_sv.json`）。**不需要**按赛历预建所有分站目录。
 
 ### 3. `manifest.json`
 
@@ -79,7 +80,7 @@ mv "saves/<save_id>/seasons/{year}" "saves/<save_id>/seasons/2024"
   "label": "2024 正式档",
   "season": 2024,
   "ruleset": "v2.0",
-  "archive_spec": "v3.2",
+  "archive_spec": "v3.4",
   "created": "2024-03-01",
   "last_round": 0,
   "phase": "media_day",
@@ -96,7 +97,7 @@ mv "saves/<save_id>/seasons/{year}" "saves/<save_id>/seasons/2024"
 | `label` | 显示名，如「2024 正式档」 |
 | `season` | 实际年份；决定 `seasons/<YEAR>/` 解析 |
 | `ruleset` | 当前规则主版本，现为 `v2.0` |
-| `archive_spec` | 当前存档规范版本，现为 `v3.2` |
+| `archive_spec` | 当前存档规范版本，现为 `v3.4` |
 | `created` | 游戏内开局日，不是现实日期 |
 | `last_round` | 开局填 `0`（尚未结算任何一站） |
 | `phase` | 从比赛周开始填 `media_day`；从休赛期开始填 `rest_week` |
@@ -127,14 +128,15 @@ mv "saves/<save_id>/seasons/{year}" "saves/<save_id>/seasons/2024"
 
 ### 6. 赛季级记忆文件
 
-复制骨架后，确认四个赛季级文件的开局状态（两个表头日期改成开局日）：
+复制骨架后，确认五个赛季级文件的开局状态（两个表头日期改成开局日）：
 
 - `arc_summary.md`：只留表头；M01 在首个 mini-arc 边界才追加 `## Arc N`。
 - `active_threads.md`：空表即可；M02 每站结算时新增/关闭。
 - `threads_archive.md`：空表即可；M02 只追加结清项。
 - `round_digest.jsonl`：空文件；M06 每站结算后追加一行。
+- `npc_sv.json`：空表 `{"season": 0, "updated": "", "drivers": {}}`；J02 首次写入时按 `manifest.season` 填充，不需要手动预填。
 
-**不要预写未发生的事实**：digest / arc / threads 只能反映已落盘或已结算的站。
+**不要预写未发生的事实**：digest / arc / threads / npc_sv 只能反映已落盘或已结算的站。
 
 ### 7. 切换 `saves/ACTIVE`
 

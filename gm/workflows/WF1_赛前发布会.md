@@ -22,6 +22,8 @@
 
 **步骤 3/5/6 均调用 N01，但每次只输出对应段；段间必须等玩家响应（§8.0）。** 步骤 6 玩家选择轻量活动后，由本步直接叙事处理，不另装包。
 
+**收尾**：`python gm/tools/phase.py --to qualifying`（媒体日 → 排位赛）。`phase` 只经 `phase.py` 写 manifest，见 `gm/tools/README.md`。
+
 ## 装配要点（决定复读是否消失）
 
 | 项 | 做法 | 依据 |

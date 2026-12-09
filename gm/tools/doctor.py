@@ -50,6 +50,27 @@ def grab(text, key):
     return None
 
 
+def numeric_hits(text):
+    """装配包数值泄漏扫描。
+
+    R1 是规则节选：条文会合法引用数值节名（「核心属性」「技能值速查」等），
+    且 rules/ 不承载任何单档数值，因此整段跳过；其余注入段全文扫描。
+    只看行内出现，不解析表格结构，宁可漏报规则正文、不放过存档数值。
+    """
+    hits = set()
+    in_r1 = False
+    for line in (text or "").splitlines():
+        # 只有装配包自己的段标题（## R1 / ## R2b / ## 禁止注入 / ## 本步任务）
+        # 才算边界。R1 节选里保留的原文标题（如 ## 九、周六晚战略会议）不结束 R1。
+        m = re.match(r"^##\s+(R\d+[a-z]?|禁止注入|本步任务)", line)
+        if m:
+            in_r1 = (m.group(1) == "R1")
+        if in_r1:
+            continue
+        hits.update(k for k in NUMERIC_BLOCKLIST if k in line)
+    return sorted(hits)
+
+
 def station_dirs(season_dir):
     if not os.path.isdir(season_dir):
         return []
@@ -132,11 +153,12 @@ def main():
                 txt = open(p, encoding="utf-8").read()
             except Exception:
                 continue
-            hit = [k for k in NUMERIC_BLOCKLIST if k in txt]
+            hit = numeric_hits(txt)
             if hit:
                 leaks.append("%s: %s" % (fn, "、".join(hit)))
     rep["checks"].append({"check": "装配包零数值", "pass": not leaks,
                           "detail": {"扫描目录": list(dict.fromkeys(out_dirs)),
+                                     "扫描范围": "R1 规则节选除外",
                                      "泄漏": leaks or "无"}})
     if leaks:
         rep["blocking"].append("装配包含角色数值（违反单一数据源）: " + "；".join(leaks[:3]))
@@ -236,6 +258,8 @@ def main():
     for k, v in exists.items():
         if not v:
             rep["blocking"].append("缺失: " + k)
+    if season_dir and not os.path.exists(os.path.join(season_dir, "npc_sv.json")):
+        rep["warnings"].append("npc_sv.json 缺失（J02 首站结算时创建；N03 按《交互规范拓展细则》§1.4 首次估值）")
 
     arc = layout.read(paths["seasons/{y}/arc_summary.md"]) or ""
     thr = layout.read(paths["seasons/{y}/active_threads.md"]) or ""
@@ -246,9 +270,9 @@ def main():
     write_dates = {
         "manifest.updated": mf.get("updated"),
         "index.last_updated": idx.get("last_updated"),
-        "arc.生成时点": grab(arc, "生成时点"),
         "threads.更新时点": grab(thr, "更新时点"),
     }
+    arc_date = grab(arc, "生成时点")
     race_dates = {
         "current_state.as_of": cs.get("as_of"),
         "timeline[-1].date": (tl[-1].get("date") if tl else None),
@@ -258,10 +282,17 @@ def main():
     rv = {k: v for k, v in race_dates.items() if v}
     w_ok = len(set(wv.values())) <= 1 if wv else False
     r_ok = len(set(rv.values())) <= 1 if rv else False
-    rep["checks"].append({"check": "日期一致性", "pass": w_ok and r_ok,
-                          "detail": {"落盘日期": write_dates, "赛事日期": race_dates}})
+    # arc_summary 只在 WF4/M01（arc 边界）重写，非边界轮次日期必然更早；
+    # 只要求它不超前于落盘日期，不参加同日等值比较。
+    arc_ok = (not arc_date) or (not wv) or (arc_date <= max(wv.values()))
+    rep["checks"].append({"check": "日期一致性", "pass": w_ok and r_ok and arc_ok,
+                          "detail": {"落盘日期": write_dates,
+                                     "arc.生成时点": arc_date,
+                                     "赛事日期": race_dates}})
     if not w_ok:
         rep["blocking"].append("落盘日期不一致（派生文件超前/滞后）")
+    if not arc_ok:
+        rep["blocking"].append("arc_summary 生成时点超前于落盘日期（派生超前于事实）")
     if not r_ok:
         rep["blocking"].append("赛事日期不一致（as_of / weekend / timeline）")
 
@@ -271,7 +302,8 @@ def main():
     max_dir = int(re.match(r"R(\d{2})_", active).group(1)) if active else None
     phase = mf.get("phase") or cs.get("phase") or "unknown"
     pre_round = (rounds is not None and max_dir == rounds + 1 and phase in (
-        "media_day", "practice", "qualifying", "race"))
+        "post_race", "settlement", "rest_week", "media_day",
+        "practice", "qualifying", "race"))
     fresh = (rounds == 0 and not tl and max_dir is None)
     r_ok = fresh or ((rounds == tl_round) and (max_dir == rounds or pre_round))
     dg_p = os.path.join(season_dir, "round_digest.jsonl")
@@ -303,6 +335,8 @@ def main():
         rep["blocking"].append("digest 存在重复 round: %s" % dup)
     if pf_n == 0:
         rep["warnings"].append("最近站过程流为空（旧档可忽略；新档则结算不可复现）")
+    if last and pf_n and not os.path.exists(os.path.join(season_dir, last, "过程流摘要.md")):
+        rep["warnings"].append("过程流摘要.md 缺失（正赛后先跑 extract_flow.py；J02/J07 会即时投影）")
 
     # ---------- 5. 字段 ----------
     f = {
@@ -316,6 +350,13 @@ def main():
     rep["checks"].append({"check": "字段完整性", "pass": f_ok, "detail": f})
     if not f_ok:
         rep["blocking"].append("缺字段（phase/arc_id/save_id），路由与归档边界不可自动判定")
+    mf_arc, cs_arc = mf.get("arc_id"), cs.get("arc_id")
+    if mf_arc and cs_arc and mf_arc != cs_arc:
+        rep["warnings"].append("arc_id 漂移: manifest=%s / index.current_state=%s（以 manifest 为准）"
+                               % (mf_arc, cs_arc))
+    spec = mf.get("archive_spec")
+    if spec and spec != "v3.4":
+        rep["warnings"].append("archive_spec=%s（当前目标 v3.4；WF3/WF8 收尾由 phase.py 置）" % spec)
 
     # ---------- 输出 ----------
     if a.json:

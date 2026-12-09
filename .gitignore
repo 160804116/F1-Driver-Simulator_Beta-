@@ -1,1 +1,8 @@
 .agent-notes.md
+test.log/
+
+# Python 构建/缓存产物
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/

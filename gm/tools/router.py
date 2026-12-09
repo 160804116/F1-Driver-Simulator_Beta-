@@ -79,6 +79,10 @@ def route(root, text="", state_override=None):
         else:
             wf, reason = "WF3", "节点轨: phase=post_race 且 settled=false"
 
+    # --- 2b. 比赛周结算（WF3 赛后要点已落 race_brief）---
+    elif phase == "settlement":
+        wf, reason = "WF8", "节点轨: phase=settlement（发布会＋结算）"
+
     elif phase in ("media_day", "practice"):
         wf, reason = ("WF1", "节点轨: phase=media_day") if phase == "media_day" \
             else ("", "练习赛快报，不加载 Skill")
@@ -90,13 +94,15 @@ def route(root, text="", state_override=None):
     else:
         if meta:
             wf, reason = meta[0], "元指令轨（%s）" % meta[1]
-        elif kw_phase in ("media_day", "qualifying", "race"):
-            wf = "WF1" if kw_phase == "media_day" else "WF2"
-            reason = "休赛周但玩家信号指向 %s" % kw_phase
         elif kw_phase == "summary":
             wf, reason = "WF4", "玩家显式要求多站总结（临时总结，不写 arc_id）"
         elif phase == "rest_week":
-            wf, reason = "", "休赛周槽位流程；未到比赛周、未到 arc 边界"
+            wf, reason = "WF7", "节点轨: phase=rest_week（J06 收尾转 media_day）"
+            if kw_phase in ("media_day", "qualifying", "race"):
+                notes.append("休赛周内不跳节点：先由 J06 完成休赛周并置 manifest.phase=media_day，再按 WF1/WF2 走")
+        elif kw_phase in ("media_day", "qualifying", "race"):
+            wf = "WF1" if kw_phase == "media_day" else "WF2"
+            reason = "玩家信号指向 %s" % kw_phase
         elif st["manifest_ok"]:
             wf, reason = "", "按 phase=%s 无对应工作流" % phase
         else:

@@ -84,11 +84,15 @@ def state(root):
     settled = mf.get("settled")
     if settled is None:
         settled = cs.get("settled")
-    # 上一站已结算、当前处于新比赛周时，当前站 = last_round + 1。
-    # 例如：last_round=13 / settled=true / phase=qualifying → 当前站 R14。
+    # 上一站已结算、当前处于休赛周或新比赛周时，当前站 = last_round + 1。
+    # 例如：last_round=13 / settled=true / phase=qualifying → 当前站 R14；
+    # 休赛周 J06 已建下一站骨架，current 同样指向 R14。
+    # post_race / settlement 时 last_round 尚未推进，当前站同样是 last_round+1。
     current_round = last_round
-    if last_round is not None and last_round != "" and settled and phase in (
-            "media_day", "practice", "qualifying", "race"):
+    if last_round is not None and last_round != "" and (
+            (settled and phase in ("rest_week", "media_day", "practice",
+                                   "qualifying", "race"))
+            or phase in ("post_race", "settlement")):
         try:
             current_round = int(last_round) + 1
         except (TypeError, ValueError):

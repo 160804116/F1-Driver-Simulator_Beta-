@@ -65,10 +65,10 @@
 
 | 条件 | 动作 |
 |---|---|
-| 冲线 + 成绩表确认 | `manifest.phase=post_race`、`settled=false`、`updated=今日` → 交 WF3 |
+| 冲线 + 成绩表确认 | `python gm/tools/phase.py --to post_race --settled false --date <赛事日期>` → 交 WF3（WF3 第 1a 步先跑 `extract_flow.py`） |
 | 红旗中止且不重启 | 同上，J02 记 `status=red_flag` |
 | 玩家退赛 | 同上，`status=dnf` |
-| 玩家中途「暂停存档」 | 先写 `manifest.phase=race`（保留中途态），再走 WF5；恢复后回到本循环 |
+| 玩家中途「暂停存档」 | 已处于 `race`，直接走 WF5；恢复后回到本循环 |
 
 ## 验收标准（阶段三）
 
