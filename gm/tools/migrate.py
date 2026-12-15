@@ -8,7 +8,7 @@ migrate.py — 旧结构 → 三分区（rules / gm / saves）
 用法:
     python migrate.py --root "F:/Files/f1_md"
     python migrate.py --root "F:/Files/f1_md" --apply
-    python migrate.py --root "F:/Files/f1_md" --apply --save-id s2021_main
+    python migrate.py --root "F:/Files/f1_md" --apply --save-id cooper_main
 
 迁移内容:
     rules/    全部规则 md（含版本日志、建档手册、DLC）

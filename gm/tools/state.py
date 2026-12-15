@@ -8,7 +8,7 @@ state.py — 一行状态（单终端每轮第一步）
     python state.py --root "F:/Files/f1_md" --json
 
 输出:
-    [STATE] layout=v3.1 save=s2021_main R11 匈牙利 2021-08-01 phase=rest_week ...
+    [STATE] layout=v3.1 save=cooper_main season=2021 R11 匈牙利 2021-08-01 phase=rest_week ...
 """
 import argparse
 import json

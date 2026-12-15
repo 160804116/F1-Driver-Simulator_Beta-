@@ -137,8 +137,8 @@ def state(root):
 def state_line(st):
     cur = st.get("current_round")
     cur = " current=R%s" % cur if cur not in (None, st.get("round")) else ""
-    return ("[STATE] layout=%s save=%s R%s %s %s phase=%s settled=%s arc=%s "
+    return ("[STATE] layout=%s save=%s season=%s R%s %s %s phase=%s settled=%s arc=%s "
             "ruleset=%s digest=%d/%s%s" % (
-                st["layout"], st["save_id"], st["round"], st["gp"], st["date"],
+                st["layout"], st["save_id"], st["season"], st["round"], st["gp"], st["date"],
                 st["phase"], st["settled"], st["arc_id"], st["ruleset"],
                 st["digest_lines"], st["round"], cur))

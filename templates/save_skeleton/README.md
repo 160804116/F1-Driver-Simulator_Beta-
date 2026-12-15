@@ -11,7 +11,7 @@
 export F1_ROOT="F:/Files/f1_md"
 
 # 1. 复制骨架，目录名就是 save_id
-cp -r templates/save_skeleton saves/<save_id>          # 例：saves/s2024_main
+cp -r templates/save_skeleton saves/<save_id>          # 例：saves/cooper_main
 
 # 2. 模板说明不随存档；示例分站可删（也可留作格式参考）
 rm -f  "saves/<save_id>/README.md"
@@ -61,7 +61,10 @@ saves/<save_id>/
 cp -r templates/save_skeleton saves/<save_id>
 ```
 
-- `<save_id>` 建议用小写字母、数字、下划线，且必须与 `manifest.save_id` 完全一致。
+- `<save_id>` 格式为 `<角色标识>_<档序号>`，例：`cooper_main`（主档）、`cooper_2`（同角色重开）。
+- 角色标识取小写 ASCII 拼音，**不含赛季、不含中文**；中文显示名写 `manifest.label`。
+- `<save_id>` 必须与 `manifest.save_id` 完全一致（`doctor.py` 按此校验）。
+- 同一角色重开不覆盖旧档，档序号递增即可；旧档目录保留，随时换回。
 - `README.md` 是本说明，复制后删掉；`.agent-notes.md`（如存在）是工作约定，可保留。
 
 ### 2. 赛季目录
@@ -76,8 +79,8 @@ mv "saves/<save_id>/seasons/{year}" "saves/<save_id>/seasons/2024"
 
 ```json
 {
-  "save_id": "s2024_main",
-  "label": "2024 正式档",
+  "save_id": "cooper_main",
+  "label": "库珀 2024 正式档",
   "season": 2024,
   "ruleset": "v2.0",
   "archive_spec": "v3.4",
@@ -93,8 +96,8 @@ mv "saves/<save_id>/seasons/{year}" "saves/<save_id>/seasons/2024"
 
 | 字段 | 开档口径 |
 |---|---|
-| `save_id` | 必须等于目录名 |
-| `label` | 显示名，如「2024 正式档」 |
+| `save_id` | 必须等于目录名；格式 `<角色标识>_<档序号>`，不含赛季与中文 |
+| `label` | 显示名，可写中文，如「库珀 2024 正式档」 |
 | `season` | 实际年份；决定 `seasons/<YEAR>/` 解析 |
 | `ruleset` | 当前规则主版本，现为 `v2.0` |
 | `archive_spec` | 当前存档规范版本，现为 `v3.4` |

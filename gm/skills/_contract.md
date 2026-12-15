@@ -43,9 +43,11 @@
 
 ## 三、分层注入白名单
 
+> **R0 中的「当前模式卡」是会话级上下文**（`gm/modes/A_游戏主持人.md` 或 `B_编辑维护.md`），由 `AGENTS.md` §零 分发后加载。它**不写入 `.out` 装配包，也不计入下方 4000 字预算**。
+
 | 层 | 注入内容 | 粒度 | 上限（字） |
 |---|---|---|---|
-| R0 常驻 | `AGENTS.md` + 当前 Workflow + 当前 Skill | 全文 | — |
+| R0 常驻 | `AGENTS.md` + 当前模式卡 + 当前 Workflow + 当前 Skill | 全文 | — |
 | R1 规则 | 仅 Skill 引用的章节 | 按 § 截取 | 1500 |
 | R2 中期 | `arc_summary.md` 的「下一阶段媒体故事线」全部 ＋「相关角色轨迹标签」相关行 | 按节 | 800 |
 | **R2b 站级** | `round_digest.jsonl` 目标区间（发布会/赛后取近 3 站，最新站优先；总结取 arc 区间） | 按行 | 近3站：200/行、合计540；arc：220/行 |
@@ -92,7 +94,7 @@
 
 ```markdown
 [WORKFLOW] WF3 赛后 ｜ 步骤 2/3 ｜ Skill N02
-[STATE] save=s2021_main ｜ 2021 R11 匈牙利 ｜ phase=post_race ｜ settled=false ｜ arc=2021_A3
+[STATE] save=cooper_main ｜ season=2021 ｜ R11 匈牙利 ｜ phase=post_race ｜ settled=false ｜ arc=2021_A3
 [SOURCES] manifest:2021-08-26 | index:2021-08-26 | arc:2021_A3 | threads:2021-08-26 | weekend:R11(2021-08-01) | digest:11
 [装配不全] 无
 [预算] 正文 2810 / 4000 ｜ 提取 1650 / 5200 ｜ 合计 4460

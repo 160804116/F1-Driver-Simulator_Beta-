@@ -1,0 +1,6 @@
+{"seq":4,"phase":"qualifying","lap":null,"kind":"decision","node":"排位指令","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":null,"narrative":"Q2湿地调教养胎保底；回站动前翼/胎压小项；目标仅进Q3","source":"《赛事流程细则》§二.5.2"}
+{"seq":5,"phase":"qualifying","lap":null,"kind":"check","node":"排位Q2（半雨胎保底圈）","skill":"湿地驾驶","target":null,"sv":70,"dv":null,"roll":89,"result":"失败","narrative":"保底圈遇慢车，计时圈作废，暂列淘汰区","source":"《赛事流程细则》§二.5.2"}
+{"seq":6,"phase":"qualifying","lap":null,"kind":"decision","node":"排位Q2指令","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":null,"narrative":"Q2第二圈：再出一圈（湿地胎+小改）","source":"《赛事流程细则》§二.5.2"}
+{"seq":7,"phase":"qualifying","lap":null,"kind":"check","node":"排位Q2（半雨胎第二圈）","skill":"湿地驾驶","target":null,"sv":70,"dv":null,"roll":94,"result":"失败","narrative":"第二圈仍未做出有效成绩，Q2淘汰","source":"《赛事流程细则》§二.5.2"}
+{"seq":8,"phase":"qualifying","correction":true,"corrects_seq":5,"kind":"check","node":"排位Q2（半雨胎保底圈）","skill":"湿地驾驶","target":null,"sv":70,"dv":null,"roll":89,"result":"失败","narrative":"更正：有效但偏慢的圈（无事故），非计时圈作废","source":"《赛事流程细则》§二.5.2"}
+{"seq":9,"phase":"qualifying","correction":true,"corrects_seq":7,"kind":"check","node":"排位Q2（半雨胎第二圈）","skill":"湿地驾驶","target":null,"sv":70,"dv":null,"roll":94,"result":"失败","narrative":"更正：第二圈有效但未提升，非无成绩；Q2末段淘汰","source":"《赛事流程细则》§二.5.2"}

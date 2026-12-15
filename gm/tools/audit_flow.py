@@ -7,7 +7,7 @@ audit_flow.py — 过程流审计（T019 执行层门禁）
     python audit_flow.py                     # 审计 manifest.last_round 对应站
     python audit_flow.py --round 13          # 指定轮次
     python audit_flow.py --file <path>       # 指定过程流文件
-    python audit_flow.py --save s2021_main   # 覆盖 ACTIVE
+    python audit_flow.py --save cooper_main   # 覆盖 ACTIVE
     python audit_flow.py --json
 
 检查项:

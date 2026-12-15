@@ -1,0 +1,49 @@
+{"seq":1,"phase":"media_day","lap":null,"kind":"media","session":"media_day","q":"积分榜上你落后诺里斯22分、博塔斯21分。索契这站，是你必须抢回领奖台的一站吗？","a":"每一站都瞄准领奖台，可期望和实际结果是两回事","points":["每站目标都是领奖台，承认期望与结果有差距"],"reaction":"官方台标题：库珀给索契降温——领奖台是目标，期望不等于结果","tags_suggest":[]}
+{"seq":2,"phase":"media_day","lap":null,"kind":"media","session":"media_day","q":"蒙扎你和瓦特尔又有一次接触，赛后却互发『乌龟壳』。你们现在算对手还是朋友？","a":"哪个车手在赛道上没有接触？赛道上下我们的关系都不会改变","points":["不认为赛道接触是问题","赛道内外关系分开"],"reaction":"小报标题：库珀反问『哪个车手在赛道上没有接触』","tags_suggest":[]}
+{"seq":3,"phase":"media_day","lap":null,"kind":"media","session":"media_day","q":"法拉利只领先迈凯伦13分，队友在蒙扎拿到P4，你却是P8。队内顺位有变化吗？","a":"我知道向来有种说法，车手的最后一个对手就是队友，但说实话，现在我的对手名单有点长，车手积分榜上前面有诺里斯、博塔斯，车队积分榜上则是迈凯伦，而且情况也不是很从容，或者说已经有点火烧屁股了，迈凯伦真的非常快，可能等我们实在没有别的对手可以比了的时候我会考虑下队内的问题吧","points":["当前优先对手是诺里斯、博塔斯与迈凯伦","队内问题排在后面"],"reaction":"社媒切片：『火烧屁股』——库珀谈迈凯伦追击的短视频开始流传","tags_suggest":["火烧屁股"]}
+{"seq":4,"phase":"qualifying","lap":null,"kind":"decision","node":"排位Q2指令","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":null,"narrative":"Q2：半雨胎保底圈，先做一圈","source":"《赛事流程细则》§二.5.2"}
+{"seq":5,"phase":"qualifying","lap":null,"kind":"check","node":"排位Q2（半雨胎保底圈）","skill":"湿地驾驶","target":null,"sv":70,"dv":null,"roll":90,"result":"失败","narrative":"保底圈有效但偏慢（无事故），暂列Q2末段","source":"《赛事流程细则》§二.5.2"}
+{"seq":6,"phase":"qualifying","lap":null,"kind":"decision","node":"排位Q2指令","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":null,"narrative":"Q2第二圈：激进路线，试探湿地极限","source":"《赛事流程细则》§二.5.2"}
+{"seq":7,"phase":"qualifying","lap":null,"kind":"check","node":"排位Q2（半雨胎第二圈·激进）","skill":"湿地驾驶","target":null,"sv":70,"dv":null,"roll":14,"result":"极难成功","narrative":"激进圈吃满路肩，Q2暂列P2，晋级Q3","source":"《赛事流程细则》§二.5.2"}
+{"seq":8,"phase":"qualifying","lap":null,"kind":"decision","node":"排位Q3指令","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":null,"narrative":"Q3第一圈：沿用Q2激进线路+湿地调教，先做保底成绩","source":"《赛事流程细则》§二.5.2"}
+{"seq":9,"phase":"qualifying","lap":null,"kind":"check","node":"排位Q3（半雨胎第一圈）","skill":"湿地驾驶","target":null,"sv":70,"dv":null,"roll":42,"result":"常规成功","narrative":"干净圈，Q3暂列P5","source":"《赛事流程细则》§二.5.2"}
+{"seq":10,"phase":"qualifying","lap":null,"kind":"event","node":"赛会｜Q3 汉密尔顿碰墙","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":"前翼受损","narrative":"汉密尔顿进站换干胎时蹭维修区入口护墙，前翼受损","source":"《游戏流程增补规则》§一.9.2","anchor":"R15-A3"}
+{"seq":11,"phase":"qualifying","lap":null,"kind":"decision","node":"排位Q3指令","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":null,"narrative":"Q3第二圈：换干胎，冲一圈","source":"《赛事流程细则》§二.5.2"}
+{"seq":12,"phase":"qualifying","lap":null,"kind":"check","node":"排位Q3（干胎第二圈）","skill":"排位水平","target":null,"sv":76,"dv":null,"roll":18,"result":"困难成功","narrative":"干胎圈压至P3，Q3结束","source":"《赛事流程细则》§二.5.2"}
+{"seq":13,"phase":"race","lap":null,"kind":"decision","node":"战略会议","skill":null,"target":null,"sv":null,"dv":null,"roll":null,"result":"中性胎起步；一停基线，首停L17–22；进攻目标诺里斯/汉密尔顿；全程监听天气与赛道湿地状态，雨起转雨胎预案","narrative":"玩家指令：中性胎起步，瞄准诺里斯/汉密尔顿，关注雨情","source":"《交互规范拓展细则》§九.3"}
+{"seq":14,"phase":"race","lap":null,"kind":"passive","node":"赛前检查","skill":"赛前检查","target":null,"sv":72,"dv":null,"roll":45,"result":"常规成功","narrative":"本场故障值6→3","source":"《游戏流程增补规则》§一.2.1"}
+{"seq":15,"phase":"race","lap":1,"kind":"decision","node":"起步指令","skill":null,"target":"NOR","sv":null,"dv":null,"roll":null,"result":"咬住诺里斯；发车直道利用尾流寻机超越；无机会则保护T2过弯节奏，避免T3受干扰损失速度","narrative":"玩家起步指令：尾流寻机，无机会则保T2/T3节奏","source":"《交互规范拓展细则》§一.2·步骤2"}
+{"seq":16,"phase":"race","lap":1,"kind":"check","node":"正赛起步","skill":"赛道起步检定","target":"RUS","sv":78,"dv":null,"roll":92,"result":"失败：发射迟滞，进入后车缠斗窗口","narrative":"起步迟滞，拉塞尔进入T1进攻窗口","source":"《游戏流程增补规则》§一.7.3"}
+{"seq":17,"phase":"race","lap":1,"kind":"npc_sv","driver":"RUS","dim":"进攻","sv":68,"tier":"中游","basis":"《交互规范拓展细则》§1.4 中游默认值（2021拉塞尔进攻68）"}
+{"seq":18,"phase":"race","lap":1,"kind":"decision","node":"T1防守指令","skill":null,"target":"RUS","sv":null,"dv":null,"roll":null,"result":"保持位置与既有走线优先；若拉塞尔在弯中动手，则在重刹区直接关门","narrative":"玩家防守指令：保位保线，必要时重刹区关门","source":"《交互规范拓展细则》§一.2·步骤2；《交互规范拓展细则》§1.6·压迫"}
+{"seq":19,"phase":"race","lap":1,"kind":"check","node":"T1重刹区防守·拉塞尔","skill":"缠斗防守","target":"RUS","sv":85,"dv":63,"roll":22,"result":"困难成功（RUS 29困难成功→B类纯防守，位置维持，无接触；压迫成功：同链下一次同类SV-5）","narrative":"T1关门封住拉塞尔，守住P3，无接触","source":"《游戏流程增补规则》§一.3.3.2·B；《交互规范拓展细则》§1.6·压迫；天赋【豪猪本色】"}
+{"seq":20,"phase":"race","lap":1,"kind":"npc_sv","driver":"RUS","dim":"轮胎","sv":68,"tier":"中游","basis":"《交互规范拓展细则》§1.4 中游默认值（2021拉塞尔轮胎68）"}
+{"seq":21,"phase":"race","lap":1,"kind":"passive","node":"轮胎管理","skill":"轮胎管理","target":null,"sv":71,"dv":null,"roll":16,"result":"困难成功","narrative":"中性胎状态正常","source":"《游戏流程增补规则》§一.3.4"}
+{"seq":22,"phase":"race","lap":1,"kind":"passive","node":"轮胎管理（拉塞尔）","skill":"轮胎管理","target":"RUS","sv":68,"dv":null,"roll":61,"result":"常规成功","narrative":"拉塞尔中性胎状态正常","source":"《游戏流程增补规则》§一.3.4"}
+{"seq":23,"phase":"race","lap":2,"kind":"decision","node":"跟车管理·翻墙准备","skill":null,"target":"HAM","sv":null,"dv":null,"roll":null,"result":"确认汉密尔顿与诺里斯位置；管理自身圈速；TR要求工程师监控并提示提速前压窗口，为翻墙汉密尔顿做准备","narrative":"玩家指令：管理圈速，监控前压与翻墙窗口","source":"《交互规范拓展细则》§一.2·步骤2"}
+{"seq":24,"phase":"race","lap":2,"kind":"decision","node":"渐进提速·保持翻墙窗口","skill":null,"target":"RUS","sv":null,"dv":null,"roll":null,"result":"管理轮胎并缓慢提速；拉开与拉塞尔的差距；不被其进攻拖慢节奏，保持汉密尔顿的翻墙进站窗口","narrative":"玩家指令：保胎渐推，拉开拉塞尔并守住翻墙窗口","source":"《交互规范拓展细则》§一.2·步骤2；《游戏流程增补规则》§一.3.4"}
+{"seq":25,"phase":"race","lap":6,"kind":"passive","node":"阶段性轮胎判定（L2-6渐进提速）","skill":"轮胎管理","target":null,"sv":71,"dv":null,"roll":85,"result":"失败→正赛节奏-5（阶段性判定，轮胎管理SV不降）","narrative":"渐推带来额外胎耗，后续节奏受影响","source":"《游戏流程增补规则》§一.3.4"}
+{"seq":26,"phase":"race","lap":7,"kind":"decision","node":"车队指令·保护轮胎","skill":null,"target":"HAM","sv":null,"dv":null,"roll":null,"result":"按车队指示执行：L7–9保护轮胎、稳定节奏，保持与拉塞尔的差距，等待汉密尔顿前压或早进窗口提示","narrative":"玩家确认：按车队指示保护轮胎并等待窗口","source":"《交互规范拓展细则》§一.2·步骤2；《游戏流程增补规则》§一.3.4"}
+{"seq":27,"phase":"race","lap":10,"kind":"decision","node":"巡航·等待推进指令","skill":null,"target":"HAM","sv":null,"dv":null,"roll":null,"result":"保持巡航，等待车队发出提速前压指令；继续监控汉密尔顿的翻墙进站窗口","narrative":"玩家指令：巡航，等待车队推进指令","source":"《交互规范拓展细则》§一.2·步骤2；《游戏流程增补规则》§一.3.4"}
+{"seq":28,"phase":"race","lap":12,"kind":"decision","node":"车队推进·前压三圈","skill":null,"target":"HAM","sv":null,"dv":null,"roll":null,"result":"按照车队指示，L12–14开始提速前压；压缩汉密尔顿差距并保持拉塞尔在后方，为L15前后早进翻墙创造条件","narrative":"玩家确认：按车队指示开始前压三圈","source":"《交互规范拓展细则》§一.2·步骤2；《游戏流程增补规则》§一.3.4"}
+{"seq":29,"phase":"race","lap":14,"kind":"passive","node":"阶段性轮胎判定（L12-14前压）","skill":"轮胎管理","target":null,"sv":71,"dv":null,"roll":5,"result":"极难成功","narrative":"三圈前压轮胎状态良好，无额外损耗","source":"《游戏流程增补规则》§一.3.4"}
+{"seq":30,"phase":"race","lap":15,"kind":"decision","node":"早进翻墙·汉密尔顿","skill":null,"target":"HAM","sv":null,"dv":null,"roll":null,"result":"执行L15早进，中性胎换硬胎，尝试翻墙汉密尔顿","narrative":"玩家确认：执行翻墙，L15进站换硬胎","source":"《游戏流程增补规则》§一.3.1"}
+{"seq":31,"phase":"race","lap":15,"kind":"event","node":"进站·换硬胎","skill":null,"target":"HAM","sv":null,"dv":null,"roll":null,"result":"一停执行正常；中性胎→硬胎；出站暂列P7，汉密尔顿尚未进站；换胎后既有节奏惩罚清零","narrative":"完成一停并回到赛道，等待汉密尔顿进站","source":"《游戏流程增补规则》§一.3.1"}
+{"seq":32,"phase":"race","lap":16,"kind":"decision","node":"出场圈·按排位线路推进","skill":null,"target":"HAM","sv":null,"dv":null,"roll":null,"result":"提速并按照排位赛路线，以自己的节奏推进出场圈，为翻墙汉密尔顿争取净时间","narrative":"玩家指令：沿用排位线路，按自己的节奏提速","source":"《交互规范拓展细则》§一.2·步骤2；《游戏流程增补规则》§一.3.1"}
+{"seq":33,"phase":"race","lap":17,"kind":"npc_sv","driver":"HAM","dim":"正赛节奏","sv":84,"tier":"争冠级","basis":"《交互规范拓展细则》§1.4 争冠级默认值（2021汉密尔顿正赛节奏84）"}
+{"seq":34,"phase":"race","lap":17,"kind":"event","node":"翻墙结算·汉密尔顿","skill":null,"target":"HAM","sv":76,"dv":84,"roll":null,"result":"汉密尔顿完成一停；库珀正赛节奏76对HAM84，HAM净时间占优，翻墙未成；双方出站无并排，不触发缠斗","narrative":"汉密尔顿进站后仍回到你前方","source":"《游戏流程增补规则》§一.3.1"}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

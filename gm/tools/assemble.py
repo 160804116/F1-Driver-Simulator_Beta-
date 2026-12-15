@@ -918,7 +918,7 @@ def build(root, wf, step, chars):
     head.append("[WORKFLOW] %s 步骤 %d ｜ Skill %s" % (wf, step, plan["skill"]))
     cur = st.get("current_round")
     cur = " ｜ current=R%s" % cur if cur not in (None, st.get("round")) else ""
-    head.append("[STATE] save=%s ｜ %s R%s %s ｜ phase=%s ｜ settled=%s ｜ arc=%s ｜ ruleset=%s%s" % (
+    head.append("[STATE] save=%s ｜ season=%s ｜ R%s %s ｜ phase=%s ｜ settled=%s ｜ arc=%s ｜ ruleset=%s%s" % (
         st["save_id"], st["season"], st["round"], st["gp"],
         st["phase"], st["settled"], st["arc_id"], st["ruleset"], cur))
     wk_round = (wk or {}).get("round")

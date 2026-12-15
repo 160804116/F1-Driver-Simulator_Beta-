@@ -3,7 +3,7 @@
 """
 check_refs.py — 锚点校验
 
-扫描 skills/ 与 workflows/ 中的 《文件名》§章节 引用，验证：
+扫描 skills/、workflows/ 与 modes/ 中的 《文件名》§章节 引用，验证：
   1. 被引用的文件存在
   2. 章节锚点在该文件中能找到
   3. 若锚点只在「修订草案」中存在，报 DRAFT（= 引用了尚未生效的条款）
@@ -156,7 +156,7 @@ def main():
 
     files, seen_dirs = [], set()
     for base in (lay["gm_root"], SPEC_ROOT):
-        for sub in ("skills", "workflows"):
+        for sub in ("skills", "workflows", "modes"):
             d = os.path.join(base, sub)
             if not os.path.isdir(d) or d in seen_dirs:
                 continue

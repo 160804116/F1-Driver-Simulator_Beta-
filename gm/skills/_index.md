@@ -9,7 +9,7 @@
 
 ```bash
 python gm/tools/state.py
-# [STATE] save=s2021_main R11 匈牙利 2021-08-01 phase=media_day settled=true arc=2021_A3 ruleset=v2.0 digest=11/11 current=R12
+# [STATE] layout=v3.1 save=cooper_main season=2021 R11 匈牙利 2021-08-01 phase=media_day settled=true arc=2021_A3 ruleset=v2.0 digest=11/11 current=R12
 # [NEXT] WF1 赛前发布会 ｜ 第1步 J05 ｜ 共 7 步 J05→J03→N01→N05→N01→N01→M02 ｜ 节点轨: phase=media_day
 ```
 
@@ -48,5 +48,5 @@ python gm/tools/state.py
 1. **按节点加载，不预加载**。一次把 14 个 Skill 塞进上下文，等于把单体 Prompt 换个文件名。
 2. **一次工作流最多 8 个 Skill**（硬上限；当前最多为 WF1 的 7 步）。超过说明拆分过细。
 3. **规则按锚点检索，不整篇加载**。`《X》§y` 即定位，读到节为止。
-4. **常驻只有三样**：`AGENTS.md`、当前 workflow、当前 Skill。
+4. **常驻四样**：`AGENTS.md`、当前模式卡（`gm/modes/`）、当前 workflow、当前 Skill。模式卡是会话级，不进装配包、不占正文预算。
 5. **跨工作流不合并**：WF1 与 WF4 同轮出现时，先落 WF1 会话产物，另起一轮跑 WF4。

@@ -1,12 +1,12 @@
 {
- "save_id": "s2021_main",
- "label": "2021 正式档",
+ "save_id": "cooper_main",
+ "label": "库珀 2021 正式档",
  "season": 2021,
  "ruleset": "v2.0",
- "archive_spec": "v3.2",
+ "archive_spec": "v3.4",
  "created": "2021-03-28",
  "last_round": 14,
- "phase": "media_day",
+ "phase": "race",
  "arc_id": "2021_A5",
  "settled": true,
  "pending_rounds": [
