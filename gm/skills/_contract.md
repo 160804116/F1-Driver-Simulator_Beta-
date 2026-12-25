@@ -93,7 +93,7 @@
 ## 五、注入包格式（固定骨架，顺序不可变）
 
 ```markdown
-[WORKFLOW] WF3 赛后 ｜ 步骤 2/3 ｜ Skill N02
+[WORKFLOW] WF3 赛后 ｜ 步骤 2/4 ｜ Skill N02
 [STATE] save=cooper_main ｜ season=2021 ｜ R11 匈牙利 ｜ phase=post_race ｜ settled=false ｜ arc=2021_A3
 [SOURCES] manifest:2021-08-26 | index:2021-08-26 | arc:2021_A3 | threads:2021-08-26 | weekend:R11(2021-08-01) | digest:11
 [装配不全] 无

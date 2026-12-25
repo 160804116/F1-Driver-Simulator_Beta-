@@ -56,7 +56,7 @@
 | N1 休赛周 | `phase=rest_week`（WF7/J06） | J06 | 车手档案状态行；逐槽收益 |
 | N2 媒体日 | `phase=media_day`（WF1） | J05 / M02 | `race_anchors`；线索账本 |
 | N3 比赛周末 | `phase=qualifying/race`（WF2） | N03 | 过程流（实时） |
-| N4 赛后 | `phase=post_race`（WF3） | 1a 事件弧提取 / J03 / N02 / J07 | `过程流摘要.md`（弧+seq）；`event_candidates`；`race_brief`；收尾置 `phase=settlement` |
+| N4 赛后 | `phase=post_race`（WF3） | 1a 事件弧提取 / J03 / N02 / N04 / J07 | `过程流摘要.md`（弧+seq）；`event_candidates`；`race_brief`；收尾置 `phase=settlement` |
 | N5 比赛周结算 | `phase=settlement`（WF8） | N05 / J02 / M02 / J04 / M03 / M06 | 采访 `kind=media`；结算四处；`npc_sv.json`；digest；`settled=true` |
 | N6 收尾/归档 | WF8 落盘门 / WF4 | 流程收尾 | `manifest.phase`；弧归档 |
 | N7 进比赛周 | 休赛周收官 | WF7 收尾 | `manifest.phase=media_day` |

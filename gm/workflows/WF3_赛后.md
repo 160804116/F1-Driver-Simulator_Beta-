@@ -14,12 +14,13 @@
 | 1a | **过程流事件弧提取** | `extract_flow.py`（工具） | 冲线后、任何赛后 Skill 之前 | 是（`过程流摘要.md`） |
 | 2 | 事件候选扫描 | J03 | §5.6：成绩确定后、赛后叙事前 | 暂存 `event_candidates` |
 | 3 | 赛后事件叙事（挑 1–2 条） | N02 | §二.7.6 第 5 步 | 否 |
-| 4 | **赛后要点汇编** | **J07** | §二.7.6 第 5 步；§2.6 | 是（`weekend.json·race_brief`） |
-| 5 | 收尾 | — | — | `python gm/tools/phase.py --to settlement --archive-spec v3.4` |
+| 4 | 赛后番外（单场景） | N04 | §二.7.6 第 5 步 | 否 |
+| 5 | **赛后要点汇编** | **J07** | §二.7.6 第 5 步；§2.6 | 是（`weekend.json·race_brief`） |
+| 6 | 收尾 | — | — | `python gm/tools/phase.py --to settlement --archive-spec v3.4` |
 
 ## 本工作流的边界
 
-- 只做「赛后」：成绩、事件候选、赛后叙事、赛后要点。**不采访、不结算、不写周末记录/车手档案/digest。**
+- 只做「赛后」：成绩、事件候选、赛后叙事、赛后番外、赛后要点。**不采访、不结算、不写周末记录/车手档案/digest。**
 - 采访（赛后发布会/混采）在 **WF8 第 1 步**；J02 七段式结算在 **WF8 第 2 步**。
 - `race_brief` 消费方：WF8/N05（发布会主源）、J02（周末记录赛后节）；`race_anchors` 由装配源直接注入 WF8/J02。
 - 收尾：`python gm/tools/phase.py --to settlement --archive-spec v3.4`（J07 不写 manifest）。

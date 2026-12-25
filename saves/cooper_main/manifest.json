@@ -5,8 +5,8 @@
  "ruleset": "v2.0",
  "archive_spec": "v3.4",
  "created": "2021-03-28",
- "last_round": 14,
- "phase": "race",
+ "last_round": 15,
+ "phase": "rest_week",
  "arc_id": "2021_A5",
  "settled": true,
  "pending_rounds": [
@@ -15,5 +15,5 @@
   4,
   5
  ],
- "updated": "2021-09-12"
+ "updated": "2021-09-26"
 }

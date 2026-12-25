@@ -71,7 +71,7 @@ python gm/tools/check_refs.py               # Skill 锚点校验；1 = MISSING/D
 
 ### 3. 工作流文档 vs `routes.json` 步骤数的区别
 
-工作流 `.md` 写的是**含人工检查点**的完整时序（如 WF8 有 9 行，其中“成绩表/确认门/落盘门”没有 Skill）；`routes.json` 的 `steps` 只列**需要装包的 Skill 步骤**（WF3 为 3 步，WF8 为 6 步）。`assemble.py` 和 `router.py` 只认 `routes.json`；执行时按工作流文档补齐无 Skill 的检查点。
+工作流 `.md` 写的是**含人工检查点**的完整时序（如 WF8 有 9 行，其中“成绩表/确认门/落盘门”没有 Skill）；`routes.json` 的 `steps` 只列**需要装包的 Skill 步骤**（WF3 为 4 步，WF8 为 6 步）。`assemble.py` 和 `router.py` 只认 `routes.json`；执行时按工作流文档补齐无 Skill 的检查点。
 
 ### 4. 注入包：`assemble.py`
 

@@ -211,6 +211,23 @@
     },
     {
      "n": 3,
+     "skill": "N04",
+     "file": "skills/narrative/N04_赛后番外.md",
+     "handoff": "赛后番外（单场景，只读）",
+     "sources": [
+      "threads",
+      "weekend_brief",
+      "profile_pointer"
+     ],
+     "rules": [
+      "《角色与叙事规范》§三.1",
+      "《角色与叙事规范》§三.2",
+      "《角色与叙事规范》§四",
+      "《交互规范拓展细则》§七.1"
+     ]
+    },
+    {
+     "n": 4,
      "skill": "J07",
      "file": "skills/judgment/J07_赛后要点汇编.md",
      "handoff": "weekend.json·race_brief（赛后要点＋罚则/DSQ）；收尾置 phase=settlement",

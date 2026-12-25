@@ -46,9 +46,11 @@
       "lap": null,
       "duration_laps": null,
       "summary": "汉密尔顿进站换干胎时碰擦维修区入口护墙并更换前翼",
-      "drivers": ["HAM"],
+      "drivers": [
+        "HAM"
+      ],
       "penalty": null,
-      "status": "planned",
+      "status": "appeared",
       "butterfly": "未受前序偏离影响",
       "source": "现实记录",
       "recorded_at": "首次盘点"
@@ -62,7 +64,13 @@
       "lap": null,
       "duration_laps": null,
       "summary": "VER、LEC、LAT、BOT 因动力单元受罚，GIO 因变速箱受罚",
-      "drivers": ["VER", "LEC", "LAT", "BOT", "GIO"],
+      "drivers": [
+        "VER",
+        "LEC",
+        "LAT",
+        "BOT",
+        "GIO"
+      ],
       "penalty": "VER 另有蒙扎碰撞罚退3位；VER/LEC/LAT 队尾发车；BOT 罚退15位；GIO 罚退5位",
       "status": "planned",
       "butterfly": "未受前序偏离影响；按游戏内既有判罚与部件账复核执行",
@@ -96,7 +104,7 @@
       "summary": "末段局部降雨逐渐增强，干胎抓地力显著下降",
       "drivers": [],
       "penalty": null,
-      "status": "planned",
+      "status": "appeared",
       "butterfly": "未受前序偏离影响",
       "source": "现实记录",
       "recorded_at": "首次盘点"
@@ -110,9 +118,11 @@
       "lap": 32,
       "duration_laps": null,
       "summary": "米克·舒马赫因赛车故障退赛，未引发赛道中立化",
-      "drivers": ["MSC"],
+      "drivers": [
+        "MSC"
+      ],
       "penalty": null,
-      "status": "planned",
+      "status": "appeared",
       "butterfly": "未受前序偏离影响",
       "source": "现实记录",
       "recorded_at": "首次盘点"
@@ -126,9 +136,11 @@
       "lap": 47,
       "duration_laps": null,
       "summary": "拉提菲未能完赛，未引发赛道中立化",
-      "drivers": ["LAT"],
+      "drivers": [
+        "LAT"
+      ],
       "penalty": null,
-      "status": "planned",
+      "status": "appeared",
       "butterfly": "出现；实际退赛过程按当时雨势、车况与位置呈现",
       "source": "现实记录",
       "recorded_at": "首次盘点"
@@ -142,9 +154,11 @@
       "lap": 51,
       "duration_laps": null,
       "summary": "诺里斯在湿滑的干胎路面上滑出赛道并失去领先",
-      "drivers": ["NOR"],
+      "drivers": [
+        "NOR"
+      ],
       "penalty": null,
-      "status": "planned",
+      "status": "appeared",
       "butterfly": "出现；若领先者已偏离，则保留天气压力并按实际顺位呈现",
       "source": "现实记录",
       "recorded_at": "首次盘点"
@@ -158,9 +172,12 @@
       "lap": 52,
       "duration_laps": null,
       "summary": "斯托尔与加斯利在湿地条件下发生碰撞，未引发赛道中立化",
-      "drivers": ["STR", "GAS"],
+      "drivers": [
+        "STR",
+        "GAS"
+      ],
       "penalty": null,
-      "status": "planned",
+      "status": "appeared",
       "butterfly": "出现；以双方当时实际相邻关系为准",
       "source": "现实记录",
       "recorded_at": "首次盘点"
@@ -174,12 +191,352 @@
       "lap": 52,
       "duration_laps": null,
       "summary": "斯托尔因引发与加斯利的碰撞被罚时10秒",
-      "drivers": ["STR", "GAS"],
+      "drivers": [
+        "STR",
+        "GAS"
+      ],
       "penalty": "10秒；游戏内按终榜损失2位结算",
-      "status": "planned",
+      "status": "appeared",
       "butterfly": "出现；以R15-A10按现实条件发生为前提",
       "source": "现实记录",
       "recorded_at": "首次盘点"
+    }
+  ],
+  "event_candidates": {
+    "scan_round": "R15",
+    "scan_time": "2021-09-26",
+    "candidates": [
+      {
+        "id": "E01",
+        "event": "库珀反超诺里斯登P3",
+        "type": "线索升级",
+        "trigger_basis": "T01",
+        "characters": [
+          "弗里茨",
+          "诺里斯"
+        ],
+        "priority": "高",
+        "evidence": "库珀144反超诺里斯141（+25 vs 0），升至P3"
+      },
+      {
+        "id": "E02",
+        "event": "沃科工具夺冠奖金条款触发",
+        "type": "线索兑现",
+        "trigger_basis": "T07",
+        "characters": [
+          "弗里茨",
+          "沃科"
+        ],
+        "priority": "高",
+        "evidence": "R15正赛P1，登台/夺冠条款触发"
+      },
+      {
+        "id": "E03",
+        "event": "比诺托小账抵消",
+        "type": "线索兑现",
+        "trigger_basis": "T11",
+        "characters": [
+          "弗里茨",
+          "比诺托"
+        ],
+        "priority": "高",
+        "evidence": "R15夺冠登台，触发小账抵消点"
+      },
+      {
+        "id": "E04",
+        "event": "生涯首胜终结领奖台荒",
+        "type": "标签触发",
+        "trigger_basis": "T16；标签:领奖台×2（摩纳哥P2／银石P3）",
+        "characters": [
+          "弗里茨"
+        ],
+        "priority": "高",
+        "evidence": "R15夺P1，终结连续四站未登台"
+      },
+      {
+        "id": "E05",
+        "event": "博塔斯之争反转",
+        "type": "线索升级",
+        "trigger_basis": "T02",
+        "characters": [
+          "弗里茨",
+          "博塔斯"
+        ],
+        "priority": "中",
+        "evidence": "库珀144反超博塔斯140，领先4分"
+      },
+      {
+        "id": "E06",
+        "event": "法拉利领先迈凯伦扩至26",
+        "type": "线索升级",
+        "trigger_basis": "T03",
+        "characters": [
+          "法拉利",
+          "迈凯伦"
+        ],
+        "priority": "中",
+        "evidence": "法拉利260 vs 迈凯伦234，优势13→26"
+      },
+      {
+        "id": "E07",
+        "event": "冠军榜差距扩至12分",
+        "type": "线索升级",
+        "trigger_basis": "T04",
+        "characters": [
+          "汉密尔顿",
+          "维斯塔潘"
+        ],
+        "priority": "中",
+        "evidence": "VER 247、HAM 235；R15 VER P6、HAM P7"
+      }
+    ],
+    "no_candidate_reason": null
+  },
+  "race_brief": {
+    "qualifying": {
+      "position": 3,
+      "summary": "Q2湿胎晋级；Q3干胎圈压至P3"
+    },
+    "race": {
+      "grid": 3,
+      "finish": 1,
+      "points": 25,
+      "summary": "P3起步；L41/L49两度进站；末段雨战连胜超前夺冠"
+    },
+    "key_events": [
+      "Q3 汉密尔顿碰墙换前翼",
+      "L32 舒马赫、L47 拉提菲退赛，均无中立化",
+      "L33–L40 两度防守诺里斯；L40 对手接触后D3退赛→SC",
+      "L41 SC下进站换中性胎；L44 重启出色",
+      "L46 局部降雨，L48 雨势增强；L49 进站换半雨胎",
+      "L51 汉密尔顿干胎滑出赛道；库珀连过斯托尔、阿隆索",
+      "L52 斯托尔与加斯利碰撞，斯托尔受罚；库珀超越里卡多",
+      "L53 末圈超越佩雷斯夺冠（生涯首胜）"
+    ],
+    "penalties": [
+      "赛前：VER/LEC/LAT 队尾发车；BOT 罚退15位；GIO 罚退5位；VER 另加3位",
+      "斯托尔 10s（L52 与加斯利碰撞）→ 终榜 -2 位（P8→P10）"
+    ],
+    "appeals_dsq": [
+      "赛后车检：无",
+      "申诉：无"
+    ],
+    "source": "过程流 + race_anchors"
+  },
+  "classification": {
+    "top10": [
+      "库珀",
+      "佩雷斯",
+      "拉塞尔",
+      "里卡多",
+      "阿隆索",
+      "维斯塔潘",
+      "汉密尔顿",
+      "加斯利",
+      "奥康",
+      "斯托尔"
+    ],
+    "player": 1,
+    "fastest_lap": null,
+    "dnf": [
+      "诺里斯",
+      "拉提菲",
+      "米克·舒马赫"
+    ],
+    "penalties": [
+      "斯托尔10秒罚时（L52与加斯利碰撞），位置化终榜-2位→P10"
+    ]
+  },
+  "race": {
+    "laps": 53,
+    "grid": 3,
+    "finish": 1,
+    "points_earned": 25,
+    "strategy": "中性胎起步→L15早进换硬胎（翻墙未成）→L41 SC下换中性胎→L49雨战换半雨胎",
+    "pre_race_checks": [
+      {
+        "kind": "inspection",
+        "sv": 72,
+        "roll": 45,
+        "result": "常规成功，故障值6→3"
+      }
+    ],
+    "start": {
+      "sv": 78,
+      "roll": 92,
+      "result": "失败，发射迟滞，T1被拉塞尔攻击后守住P3"
+    },
+    "duel_log": [
+      {
+        "lap": 1,
+        "opponent": "拉塞尔",
+        "type": "defense",
+        "class": "B",
+        "sv": 85,
+        "dv": 63,
+        "roll": 22,
+        "opp_roll": 29,
+        "result": "困难成功（RUS 29困难成功，同级归防）→B类守P3；压迫成功，同链下次同类SV-5"
+      },
+      {
+        "lap": 33,
+        "opponent": "诺里斯",
+        "type": "defense",
+        "class": "B",
+        "sv": 85,
+        "dv": 76,
+        "roll": 71,
+        "opp_roll": 71,
+        "result": "常规成功（双方同级）→B类守P2，无接触；压迫+5代价记账"
+      },
+      {
+        "lap": 40,
+        "opponent": "诺里斯",
+        "type": "defense",
+        "class": "C",
+        "sv": 85,
+        "dv": 71,
+        "roll": 31,
+        "opp_roll": 98,
+        "result": "困难成功；诺里斯98失败→C类攻方接触，位置维持P2，防方无损；诺里斯D3重损退赛；豪猪激活（争议度+2）"
+      },
+      {
+        "lap": 44,
+        "opponent": "汉密尔顿",
+        "type": "attack",
+        "class": "B",
+        "sv": 86,
+        "dv": 84,
+        "roll": 13,
+        "opp_roll": 10,
+        "result": "极难成功；HAM 10极难成功同级→B类防守，位置维持P2，无接触；含重启窗口+5与纽北之子+5"
+      }
+    ],
+    "tyre_checks": [
+      {
+        "lap": 1,
+        "sv": 71,
+        "roll": 16,
+        "result": "困难成功（中性胎）"
+      },
+      {
+        "lap": 6,
+        "sv": 71,
+        "roll": 85,
+        "result": "失败（阶段判定·渐进提速），节奏-5"
+      },
+      {
+        "lap": 14,
+        "sv": 71,
+        "roll": 5,
+        "result": "极难成功（阶段判定·前压）"
+      },
+      {
+        "lap": 32,
+        "sv": 71,
+        "roll": 94,
+        "result": "失败（阶段判定·提速），节奏-5（累计-10）"
+      },
+      {
+        "lap": 33,
+        "sv": 71,
+        "roll": 6,
+        "result": "极难成功（硬胎）"
+      },
+      {
+        "lap": 36,
+        "sv": 71,
+        "roll": 1,
+        "result": "大成功（阶段判定·提速）"
+      },
+      {
+        "lap": 39,
+        "sv": 71,
+        "roll": 92,
+        "result": "失败（阶段判定·提速），节奏再-5（累计-10）"
+      },
+      {
+        "lap": 40,
+        "sv": 71,
+        "roll": 26,
+        "result": "困难成功（硬胎）"
+      },
+      {
+        "lap": 44,
+        "sv": 71,
+        "roll": 78,
+        "result": "失败（中性胎·缠斗后），警告-5"
+      }
+    ],
+    "pit_stops": [
+      {
+        "lap": 15,
+        "compound": "硬"
+      },
+      {
+        "lap": 41,
+        "compound": "中",
+        "note": "SC期间"
+      },
+      {
+        "lap": 49,
+        "compound": "半雨"
+      }
+    ],
+    "damage": "无",
+    "notable": "Q3干胎圈P3；L15早进翻墙汉密尔顿未成；L40诺里斯接触D3退赛→SC；L41 SC下进站；L44重启极难成功、试探进攻汉密尔顿未成；L46局部降雨、L48雨势增强；L49换半雨胎；L51汉密尔顿滑出、连过斯托尔/阿隆索；L52斯托尔/加斯利碰撞、斯托尔10s终榜-2；L53超越里卡多/佩雷斯夺冠；舒马赫、拉提菲退赛无中立化"
+  },
+  "settlement": {
+    "points_delta": 25,
+    "cumulative": 144,
+    "sprint_points": 0,
+    "race_points": 25,
+    "attributes": "湿地驾驶70→71（+1）；技能值速查不变；天赋觉醒提名：雨窗猎手（稀有·主动，待兑现）",
+    "reputation": {
+      "from": 81,
+      "to": 84,
+      "basis": "R15分站冠军（生涯首胜，+25）；终结四站未登台；发布会『只关心这座奖杯』切片出圈"
+    },
+    "controversy": {
+      "from": 34,
+      "to": 37,
+      "basis": "L40豪猪激活下接触（+2）；发布会『他在冒险、无需预留空间』言论放大（+1）；赛会无处罚"
+    },
+    "relationships": {
+      "比诺托": "↑（小账抵消）",
+      "诺里斯": "↓（L40接触致其退赛、积分被反超；发布会未致歉）",
+      "阿达米": "↑（雨战策略执行顺畅）"
+    },
+    "constructors": {
+      "法拉利": 260,
+      "迈凯伦": 234,
+      "delta": 26
+    },
+    "pu": {
+      "ICE": "4/3",
+      "note": "无新部件启用；TC/MGU-H/MGU-K 3/3，再启用新部件=正赛罚退10位起"
+    },
+    "streak": "连续三站积分（R13–R15）",
+    "media_tags": {
+      "稳住": [
+        "豪猪",
+        "领奖台常客（夺冠终结四站未登台）"
+      ],
+      "梗": [
+        "火烧屁股",
+        "只关心这座奖杯"
+      ]
+    }
+  },
+  "talent_awakening_nominations": [
+    {
+      "名称": "雨窗猎手",
+      "稀有度": "稀有",
+      "主/被动": "主动",
+      "锚定事件": "R15正赛L46–L53雨战换胎窗口、半雨胎连胜四车夺冠",
+      "日期": "2021-09-26",
+      "状态": "待兑现",
+      "效果简述": "干湿转换窗口期的雨胎进站判断与半雨胎阶段获得优势"
     }
   ]
 }
